@@ -1,0 +1,13 @@
+ncaudit — Constraint-Aware Robustness Testing Tool for Network Intrusion Detection Systems
+Copyright (c) 2026 Ömer Necati Polat. Licensed under the MIT License (see LICENSE).
+
+Intended use
+------------
+This tool generates adversarial examples and is therefore dual-use. It is intended only for
+defensive robustness testing of intrusion detection models that you own or are authorised to test.
+
+The tool works only in feature space. It does not generate, modify or send real network packets.
+An example that is valid in feature space is not necessarily producible as real network traffic.
+
+Datasets (UNSW-NB15, CTU-13, NF-UNSW-NB15-v2) are not distributed with this software; they must be
+obtained from their official sources and are subject to their own licences and terms of use.

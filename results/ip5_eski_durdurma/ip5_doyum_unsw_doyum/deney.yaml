@@ -1,0 +1,14 @@
+# Karar (2026-11-29). Analiz planı: docs/analiz_plani.md (donduruldu).
+# Mod/λ: yalnız train saldırı örnekleriyle seçildi (results/ip3/).
+name: ip5_doyum_unsw_doyum
+dataset: configs/datasets/unsw_nb15.yaml
+split: {method: stratified, test_size: 0.3, val_size: 0.1428571}   # %60/%10/%30 (val, train içinden 1/7)
+split_seeds: [1]
+models: [mlp]
+model_seed: 42
+attack: {eps: 0.15, steps: 200, restarts: 10, max_samples: 2000}
+levels:
+  K1:                 {mode: duz}
+  K_generic:          {mode: duz, penalty: 0.0}       # results/ip3/guvenli_K_generic/ (tohum-güvenli train havuzu)
+  K_generic_onarimli: {mode: duz, penalty: 0.1}       # results/ip3/guvenli_K_generic_onarimli/ (tohum-güvenli train havuzu)
+  K2:                 {mode: turevli}

@@ -1,0 +1,18 @@
+# 2×2 keşifsel ayrıştırma (kurallar × göreli bütçe), karar (2026-11-30).
+# Ön kayıtlı test DEĞİL; betimsel/keşifsel (docs/analiz_plani.md değişiklik kaydı 2026-11-30). Yalnız MLP.
+# Hücreler: bkz. ip7_2x2_unsw.yaml. K0 saldırısı çıkarıldı (k0_katki.csv = 0).
+# Saldırı ayarları ana deneyle aynı; K_generic_butce, K_generic_onarimli'nin ayarını kullanır (onarımı onunla aynı, bütçe {beta}).
+name: ip7_2x2_ctu
+dataset: configs/datasets/ctu13_neris.yaml
+split_seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+models: [mlp]
+model_seed: 42
+attack: {eps: 0.15, steps: 50, restarts: 5, max_samples: null}
+levels:
+  K1:                 {mode: duz}
+  K_generic:          {mode: turevli, penalty: 0.1}
+  K_generic_kod:      {mode: turevli, penalty: 0.1}
+  K_generic_onarimli: {mode: turevli, penalty: 0.0}
+  K_generic_butce:    {mode: turevli, penalty: 0.0}
+  K2:                 {mode: turevli}
+  K2_butcesiz:        {mode: turevli}            # K2'nin bütçesiz kopyası (β = 10⁶)

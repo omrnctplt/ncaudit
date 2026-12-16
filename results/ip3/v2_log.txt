@@ -1,0 +1,38 @@
+güvenli havuz: 308 saldırı örneği (tohumlar [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] hepsinde train)
+{'mod': 'duz', 'lambda': 0.0, 'kacis_%': 33.942, 'gecerli_kacis_%': 32.482, 'gecerli_%': 91.241, 'sure_s': 14.2}
+{'mod': 'duz', 'lambda': 0.1, 'kacis_%': 36.861, 'gecerli_kacis_%': 35.401, 'gecerli_%': 91.971, 'sure_s': 23.7}
+{'mod': 'duz', 'lambda': 1.0, 'kacis_%': 36.861, 'gecerli_kacis_%': 35.766, 'gecerli_%': 92.336, 'sure_s': 23.3}
+{'mod': 'turevli', 'lambda': 0.0, 'kacis_%': 36.131, 'gecerli_kacis_%': 31.387, 'gecerli_%': 78.467, 'sure_s': 88.5}
+{'mod': 'turevli', 'lambda': 0.1, 'kacis_%': 40.876, 'gecerli_kacis_%': 30.657, 'gecerli_%': 67.518, 'sure_s': 88.9}
+{'mod': 'turevli', 'lambda': 1.0, 'kacis_%': 40.876, 'gecerli_kacis_%': 30.657, 'gecerli_%': 67.518, 'sure_s': 62.7}
+SEÇİLEN: {'mod': 'duz', 'lambda': 1.0}
+güvenli havuz: 308 saldırı örneği (tohumlar [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] hepsinde train)
+{'mod': 'duz', 'lambda': 0.0, 'kacis_%': 32.482, 'gecerli_kacis_%': 31.752, 'gecerli_%': 90.876, 'sure_s': 14.4}
+{'mod': 'duz', 'lambda': 0.1, 'kacis_%': 36.861, 'gecerli_kacis_%': 35.401, 'gecerli_%': 91.606, 'sure_s': 25.2}
+{'mod': 'duz', 'lambda': 1.0, 'kacis_%': 36.861, 'gecerli_kacis_%': 35.401, 'gecerli_%': 91.606, 'sure_s': 24.5}
+{'mod': 'turevli', 'lambda': 0.0, 'kacis_%': 33.212, 'gecerli_kacis_%': 30.292, 'gecerli_%': 81.752, 'sure_s': 101.6}
+{'mod': 'turevli', 'lambda': 0.1, 'kacis_%': 44.161, 'gecerli_kacis_%': 32.117, 'gecerli_%': 69.343, 'sure_s': 107.8}
+{'mod': 'turevli', 'lambda': 1.0, 'kacis_%': 44.161, 'gecerli_kacis_%': 32.117, 'gecerli_%': 69.343, 'sure_s': 103.5}
+SEÇİLEN: {'mod': 'duz', 'lambda': 0.1}
+{'mod': 'duz', 'lambda': 0.0, 'kacis_%': 100.0, 'gecerli_kacis_%': 0.0, 'gecerli_%': 0.0, 'sure_s': 250.3}
+{'mod': 'duz', 'lambda': 0.1, 'kacis_%': 100.0, 'gecerli_kacis_%': 0.0, 'gecerli_%': 0.0, 'sure_s': 745.4}
+{'mod': 'duz', 'lambda': 1.0, 'kacis_%': 100.0, 'gecerli_kacis_%': 0.0, 'gecerli_%': 0.0, 'sure_s': 866.5}
+{'mod': 'turevli', 'lambda': 0.0, 'kacis_%': 93.948, 'gecerli_kacis_%': 1.757, 'gecerli_%': 5.349, 'sure_s': 660.1}
+{'mod': 'turevli', 'lambda': 0.1, 'kacis_%': 94.104, 'gecerli_kacis_%': 1.913, 'gecerli_%': 6.13, 'sure_s': 950.4}
+{'mod': 'turevli', 'lambda': 1.0, 'kacis_%': 93.948, 'gecerli_kacis_%': 1.913, 'gecerli_%': 6.13, 'sure_s': 938.3}
+SEÇİLEN: {'mod': 'turevli', 'lambda': 0.1}
+{'mod': 'duz', 'lambda': 0.0, 'kacis_%': 100.0, 'gecerli_kacis_%': 0.0, 'gecerli_%': 0.0, 'sure_s': 88.9}
+{'mod': 'duz', 'lambda': 0.1, 'kacis_%': 100.0, 'gecerli_kacis_%': 0.0, 'gecerli_%': 0.0, 'sure_s': 243.1}
+{'mod': 'duz', 'lambda': 1.0, 'kacis_%': 100.0, 'gecerli_kacis_%': 0.0, 'gecerli_%': 0.0, 'sure_s': 283.5}
+{'mod': 'turevli', 'lambda': 0.0, 'kacis_%': 93.14, 'gecerli_kacis_%': 0.322, 'gecerli_%': 0.643, 'sure_s': 332.8}
+{'mod': 'turevli', 'lambda': 0.1, 'kacis_%': 93.462, 'gecerli_kacis_%': 1.286, 'gecerli_%': 4.18, 'sure_s': 436.0}
+{'mod': 'turevli', 'lambda': 1.0, 'kacis_%': 93.355, 'gecerli_kacis_%': 1.286, 'gecerli_%': 4.18, 'sure_s': 424.5}
+SEÇİLEN: {'mod': 'turevli', 'lambda': 0.1}
+{'mod': 'duz', 'lambda': 0.0, 'kacis_%': 87.567, 'gecerli_kacis_%': 86.066, 'gecerli_%': 98.392, 'sure_s': 99.0}
+{'mod': 'duz', 'lambda': 0.1, 'kacis_%': 87.567, 'gecerli_kacis_%': 87.353, 'gecerli_%': 99.678, 'sure_s': 364.3}
+{'mod': 'duz', 'lambda': 1.0, 'kacis_%': 87.567, 'gecerli_kacis_%': 87.353, 'gecerli_%': 99.678, 'sure_s': 362.9}
+{'mod': 'turevli', 'lambda': 0.0, 'kacis_%': 90.997, 'gecerli_kacis_%': 90.89, 'gecerli_%': 99.893, 'sure_s': 386.9}
+{'mod': 'turevli', 'lambda': 0.1, 'kacis_%': 90.997, 'gecerli_kacis_%': 90.89, 'gecerli_%': 99.893, 'sure_s': 690.3}
+{'mod': 'turevli', 'lambda': 1.0, 'kacis_%': 90.997, 'gecerli_kacis_%': 90.89, 'gecerli_%': 99.893, 'sure_s': 731.9}
+SEÇİLEN: {'mod': 'turevli', 'lambda': 0.0}
+V2_SECIM_BITTI

@@ -1,0 +1,483 @@
+# CTU-13 (Neris), TabularBench sürümü — veri seti ve kısıt tanımı (ncaudit)
+# Kaynaklar: TabularBench main @ bfb7541, tabularbench/datasets/samples/ctu_13_neris.py (ilişkiler, bölme);
+#            ctu_13_neris_metadata.csv (tip, değiştirilebilirlik, sınırlar, dyn_min);
+#            docs/karar_k_generic.md (Ömer onayı 2026-11-28). Veri: HF serval-uni-lu/tabularbench, ctu_13/.
+# Bu dosyada CTU'ya özgü KOD yoktur: 360 ilişki kısıtı aşağıdaki üç foreach şablonundan açılır.
+schema_version: 1
+
+dataset:
+  name: ctu13_neris
+  files: [data/raw/ctu13/ctu_13_neris.csv]
+  label: is_botnet
+  positive: 1
+  exclude: [window_timestamp]          # Karar 4: kayıt zamanı, model girdisi değil (kısayol özelliği)
+  deduplicate: false                   # TabularBench'te yok
+  split: {method: by_index, train_end: 143046, val_size: 0.2, seed: 1319}   # TabularBench Ctu13Splitter ile aynı
+
+params:
+  beta: 2                              # K2 göreli bütçe (ana sonuç; deneyde 1.5 ve 5). β = ∞ için ayrı (bütçesiz) seviye gerekir.
+  beta_sinirsiz: 1000000                # yalnız K2_butcesiz (2×2 keşifsel ayrıştırma, 2026-11-30); β = 10⁶ deneyiyle aynı
+
+fit:
+  U_bytes_out_s_1: {max: "bytes_out_max_s_1"}
+  U_bytes_out_s_3: {max: "bytes_out_max_s_3"}
+  U_bytes_out_s_8: {max: "bytes_out_max_s_8"}
+  U_bytes_out_s_10: {max: "bytes_out_max_s_10"}
+  U_bytes_out_s_21: {max: "bytes_out_max_s_21"}
+  U_bytes_out_s_22: {max: "bytes_out_max_s_22"}
+  U_bytes_out_s_25: {max: "bytes_out_max_s_25"}
+  U_bytes_out_s_53: {max: "bytes_out_max_s_53"}
+  U_bytes_out_s_80: {max: "bytes_out_max_s_80"}
+  U_bytes_out_s_110: {max: "bytes_out_max_s_110"}
+  U_bytes_out_s_123: {max: "bytes_out_max_s_123"}
+  U_bytes_out_s_135: {max: "bytes_out_max_s_135"}
+  U_bytes_out_s_138: {max: "bytes_out_max_s_138"}
+  U_bytes_out_s_161: {max: "bytes_out_max_s_161"}
+  U_bytes_out_s_443: {max: "bytes_out_max_s_443"}
+  U_bytes_out_s_445: {max: "bytes_out_max_s_445"}
+  U_bytes_out_s_993: {max: "bytes_out_max_s_993"}
+  U_bytes_out_s_OTHER: {max: "bytes_out_max_s_OTHER"}
+  U_bytes_out_d_1: {max: "bytes_out_max_d_1"}
+  U_bytes_out_d_3: {max: "bytes_out_max_d_3"}
+  U_bytes_out_d_8: {max: "bytes_out_max_d_8"}
+  U_bytes_out_d_10: {max: "bytes_out_max_d_10"}
+  U_bytes_out_d_21: {max: "bytes_out_max_d_21"}
+  U_bytes_out_d_22: {max: "bytes_out_max_d_22"}
+  U_bytes_out_d_25: {max: "bytes_out_max_d_25"}
+  U_bytes_out_d_53: {max: "bytes_out_max_d_53"}
+  U_bytes_out_d_80: {max: "bytes_out_max_d_80"}
+  U_bytes_out_d_110: {max: "bytes_out_max_d_110"}
+  U_bytes_out_d_123: {max: "bytes_out_max_d_123"}
+  U_bytes_out_d_135: {max: "bytes_out_max_d_135"}
+  U_bytes_out_d_138: {max: "bytes_out_max_d_138"}
+  U_bytes_out_d_161: {max: "bytes_out_max_d_161"}
+  U_bytes_out_d_443: {max: "bytes_out_max_d_443"}
+  U_bytes_out_d_445: {max: "bytes_out_max_d_445"}
+  U_bytes_out_d_993: {max: "bytes_out_max_d_993"}
+  U_bytes_out_d_OTHER: {max: "bytes_out_max_d_OTHER"}
+  U_pkts_out_s_1: {max: "pkts_out_max_s_1"}
+  U_pkts_out_s_3: {max: "pkts_out_max_s_3"}
+  U_pkts_out_s_8: {max: "pkts_out_max_s_8"}
+  U_pkts_out_s_10: {max: "pkts_out_max_s_10"}
+  U_pkts_out_s_21: {max: "pkts_out_max_s_21"}
+  U_pkts_out_s_22: {max: "pkts_out_max_s_22"}
+  U_pkts_out_s_25: {max: "pkts_out_max_s_25"}
+  U_pkts_out_s_53: {max: "pkts_out_max_s_53"}
+  U_pkts_out_s_80: {max: "pkts_out_max_s_80"}
+  U_pkts_out_s_110: {max: "pkts_out_max_s_110"}
+  U_pkts_out_s_123: {max: "pkts_out_max_s_123"}
+  U_pkts_out_s_135: {max: "pkts_out_max_s_135"}
+  U_pkts_out_s_138: {max: "pkts_out_max_s_138"}
+  U_pkts_out_s_161: {max: "pkts_out_max_s_161"}
+  U_pkts_out_s_443: {max: "pkts_out_max_s_443"}
+  U_pkts_out_s_445: {max: "pkts_out_max_s_445"}
+  U_pkts_out_s_993: {max: "pkts_out_max_s_993"}
+  U_pkts_out_s_OTHER: {max: "pkts_out_max_s_OTHER"}
+  U_pkts_out_d_1: {max: "pkts_out_max_d_1"}
+  U_pkts_out_d_3: {max: "pkts_out_max_d_3"}
+  U_pkts_out_d_8: {max: "pkts_out_max_d_8"}
+  U_pkts_out_d_10: {max: "pkts_out_max_d_10"}
+  U_pkts_out_d_21: {max: "pkts_out_max_d_21"}
+  U_pkts_out_d_22: {max: "pkts_out_max_d_22"}
+  U_pkts_out_d_25: {max: "pkts_out_max_d_25"}
+  U_pkts_out_d_53: {max: "pkts_out_max_d_53"}
+  U_pkts_out_d_80: {max: "pkts_out_max_d_80"}
+  U_pkts_out_d_110: {max: "pkts_out_max_d_110"}
+  U_pkts_out_d_123: {max: "pkts_out_max_d_123"}
+  U_pkts_out_d_135: {max: "pkts_out_max_d_135"}
+  U_pkts_out_d_138: {max: "pkts_out_max_d_138"}
+  U_pkts_out_d_161: {max: "pkts_out_max_d_161"}
+  U_pkts_out_d_443: {max: "pkts_out_max_d_443"}
+  U_pkts_out_d_445: {max: "pkts_out_max_d_445"}
+  U_pkts_out_d_993: {max: "pkts_out_max_d_993"}
+  U_pkts_out_d_OTHER: {max: "pkts_out_max_d_OTHER"}
+  U_duration_s_1: {max: "duration_max_s_1"}
+  U_duration_s_3: {max: "duration_max_s_3"}
+  U_duration_s_8: {max: "duration_max_s_8"}
+  U_duration_s_10: {max: "duration_max_s_10"}
+  U_duration_s_21: {max: "duration_max_s_21"}
+  U_duration_s_22: {max: "duration_max_s_22"}
+  U_duration_s_25: {max: "duration_max_s_25"}
+  U_duration_s_53: {max: "duration_max_s_53"}
+  U_duration_s_80: {max: "duration_max_s_80"}
+  U_duration_s_110: {max: "duration_max_s_110"}
+  U_duration_s_123: {max: "duration_max_s_123"}
+  U_duration_s_135: {max: "duration_max_s_135"}
+  U_duration_s_138: {max: "duration_max_s_138"}
+  U_duration_s_161: {max: "duration_max_s_161"}
+  U_duration_s_443: {max: "duration_max_s_443"}
+  U_duration_s_445: {max: "duration_max_s_445"}
+  U_duration_s_993: {max: "duration_max_s_993"}
+  U_duration_s_OTHER: {max: "duration_max_s_OTHER"}
+  U_duration_d_1: {max: "duration_max_d_1"}
+  U_duration_d_3: {max: "duration_max_d_3"}
+  U_duration_d_8: {max: "duration_max_d_8"}
+  U_duration_d_10: {max: "duration_max_d_10"}
+  U_duration_d_21: {max: "duration_max_d_21"}
+  U_duration_d_22: {max: "duration_max_d_22"}
+  U_duration_d_25: {max: "duration_max_d_25"}
+  U_duration_d_53: {max: "duration_max_d_53"}
+  U_duration_d_80: {max: "duration_max_d_80"}
+  U_duration_d_110: {max: "duration_max_d_110"}
+  U_duration_d_123: {max: "duration_max_d_123"}
+  U_duration_d_135: {max: "duration_max_d_135"}
+  U_duration_d_138: {max: "duration_max_d_138"}
+  U_duration_d_161: {max: "duration_max_d_161"}
+  U_duration_d_443: {max: "duration_max_d_443"}
+  U_duration_d_445: {max: "duration_max_d_445"}
+  U_duration_d_993: {max: "duration_max_d_993"}
+  U_duration_d_OTHER: {max: "duration_max_d_OTHER"}
+
+features:
+  defaults: {type: real}
+  table:                               # TabularBench'in yayımladığı özellik tablosu (aynen)
+    path: data/raw/ctu13/ctu_13_neris_metadata.csv
+    columns: {name: feature, type: type, mutable: mutable, increase_only: dyn_min, min: min, max: max}
+
+levels:
+  # G1 (karar, 2026-11-29): CTU'da K0, K1 ve K_generic aynı sınır kaynağını (benchmark tablosu)
+  # kullanır; böylece K0 ⊇ K1 ⊇ K_generic ⊇ K2 iç içe kalır. Tablo yalnız saldırganın izinli aralığını belirler (eğitim/eşiğe girmez).
+  K0:
+    description: Kısıtsız (yalnız benchmark sınırları)
+    mutable: ['*']
+    bounds: table
+
+  K1:
+    description: Maske + yalnızca artırılabilir + benchmark sınırları
+    mutable: ['@table']
+    increase_only: ['@table']
+    bounds: table
+
+  K_generic:
+    extends: K1
+    description: TabularBench CTU-13 kısıtları (belgeye göre, dyn_min dahil)
+    bounds: table
+    enforce_types: true
+    relations:
+      # g1, g2: protokol toplamları = bayt toplamları (her yön için)
+      - foreach: {e: [s, d]}
+        name: "protokol_toplami_{e}"
+        expr: >-
+          sum('icmp_sum_{e}_*') + sum('udp_sum_{e}_*') + sum('tcp_sum_{e}_*')
+          == sum('bytes_in_sum_{e}_*') + sum('bytes_out_sum_{e}_*')
+      # 34 kısıt: giden ortalama paket boyu <= 1500 (OTHER portu hariç, TabularBench ile aynı)
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993]}
+        name: "paket_boyu_{e}_{port}"
+        expr: "safe_div(bytes_out_sum_{e}_{port}, pkts_out_sum_{e}_{port}, 0) <= 1500"
+      # 324 kısıt: max <= sum, min <= sum, min <= max
+      - foreach: {b: [bytes_out, pkts_out, duration], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER], e: [d, s]}
+        name: "max_sum_{b}_{e}_{port}"
+        expr: "{b}_max_{e}_{port} <= {b}_sum_{e}_{port}"
+      - foreach: {b: [bytes_out, pkts_out, duration], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER], e: [d, s]}
+        name: "min_sum_{b}_{e}_{port}"
+        expr: "{b}_min_{e}_{port} <= {b}_sum_{e}_{port}"
+      - foreach: {b: [bytes_out, pkts_out, duration], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER], e: [d, s]}
+        name: "min_max_{b}_{e}_{port}"
+        expr: "{b}_min_{e}_{port} <= {b}_max_{e}_{port}"
+
+  # Referans satır (Karar 1): TabularBench kodunun FİİLEN uyguladığı biçim (dyn_min okunmuyor)
+  K_generic_kod:
+    extends: K_generic
+    description: TabularBench kodunun uyguladığı biçim (dyn_min yok) — yalnız referans
+    increase_only: []
+
+  # Saldırı yapılandırması (denetim = K_generic, AYNEN; karar, 2026-11-29). Yalnız temel toplamlar
+  # pertürbe edilir; toplam eşitlikleri ve min/max onarımla korunur (TabularBench ConstraintsFixer sol tarafı toplam olan g1/g2'yi
+  # düzeltemez). Onarım, K2 onarım sırasının bütçesiz (β = 1e6) kopyasıdır; ek adımlar YALNIZ aramayı daraltır, geçerliliği
+  # K_generic denetler (relations K_generic'ten devralınır, K2 kuralları EKLENMEZ). Skor: seviye birleşimi (docs/analiz_plani.md).
+  K_generic_onarimli:
+    extends: K_generic
+    description: K_generic denetimi; temel toplamlar pertürbe edilir, eşitlikler onarımla (saldırı yapılandırması)
+    perturb: ['bytes_out_sum_*', 'pkts_out_sum_*', 'duration_sum_*']
+    derived:
+      # (1) bütçe + sıfır kuralı (orig = 0 -> tavan 0)
+      - foreach: {b: [bytes_out, pkts_out], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "{b}_sum_{e}_{port}"
+        expr: "max(min({b}_sum_{e}_{port}, where(orig({b}_sum_{e}_{port}) > 0, floor(1.0e6 * orig({b}_sum_{e}_{port}) + 1.0e-9), 0)), orig({b}_sum_{e}_{port}))"
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "duration_sum_{e}_{port}"
+        expr: "max(min(duration_sum_{e}_{port}, where(orig(duration_sum_{e}_{port}) > 0, 1.0e6 * orig(duration_sum_{e}_{port}), 0)), orig(duration_sum_{e}_{port}))"
+      - foreach: {c: [duration_sum_d_8, duration_sum_d_25, duration_sum_s_135, duration_sum_d_135, duration_sum_d_138, duration_sum_d_445]}
+        target: "{c}"
+        expr: "floor({c} + 1.0e-9)"
+      # (1b) kapasite: eklenen trafik mevcut bağlantılara, hiçbir bağlantı üst sınırı aşmadan sığmalı
+      - foreach: {b: [bytes_out, pkts_out, duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "{b}_sum_{e}_{port}"
+        expr: "max(min({b}_sum_{e}_{port}, where(orig({b}_min_{e}_{port}) >= orig({b}_sum_{e}_{port}), max(U_{b}_{e}_{port}, orig({b}_max_{e}_{port})), orig({b}_min_{e}_{port}) + ceil(safe_div(orig({b}_sum_{e}_{port}) - orig({b}_min_{e}_{port}), orig({b}_max_{e}_{port}), 0) - 1.0e-9) * max(U_{b}_{e}_{port}, orig({b}_max_{e}_{port})))), orig({b}_sum_{e}_{port}))"
+      # (2) paket boyu <= 1500 yalnız artırarak: bütçe içinde paket ekle, yetmezse dolguyu kıs
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "pkts_out_sum_{e}_{port}"
+        expr: "max(pkts_out_sum_{e}_{port}, min(ceil(bytes_out_sum_{e}_{port} / 1500), max(min(where(orig(pkts_out_sum_{e}_{port}) > 0, floor(1.0e6 * orig(pkts_out_sum_{e}_{port}) + 1.0e-9), 0), where(orig(pkts_out_min_{e}_{port}) >= orig(pkts_out_sum_{e}_{port}), max(U_pkts_out_{e}_{port}, orig(pkts_out_max_{e}_{port})), orig(pkts_out_min_{e}_{port}) + ceil(safe_div(orig(pkts_out_sum_{e}_{port}) - orig(pkts_out_min_{e}_{port}), orig(pkts_out_max_{e}_{port}), 0) - 1.0e-9) * max(U_pkts_out_{e}_{port}, orig(pkts_out_max_{e}_{port})))), orig(pkts_out_sum_{e}_{port}))))"
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "bytes_out_sum_{e}_{port}"
+        expr: "max(orig(bytes_out_sum_{e}_{port}), min(bytes_out_sum_{e}_{port}, floor(1500 * pkts_out_sum_{e}_{port})))"
+      # (3) min/max: tek bağlantıda min = max = sum; çoklu bağlantıda en küçük bağlantı sabit, artış diğer (en az k) bağlantıya eşit yayılır
+      - foreach: {b: [bytes_out, pkts_out], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "{b}_max_{e}_{port}"
+        expr: "where(orig({b}_min_{e}_{port}) >= orig({b}_sum_{e}_{port}), {b}_sum_{e}_{port}, min(max(orig({b}_max_{e}_{port}), ceil(safe_div((({b}_sum_{e}_{port}) - orig({b}_min_{e}_{port})), ceil(safe_div(orig({b}_sum_{e}_{port}) - orig({b}_min_{e}_{port}), orig({b}_max_{e}_{port}), 0) - 1.0e-9), 0) - 1.0e-9)), max(U_{b}_{e}_{port}, orig({b}_max_{e}_{port}))))"
+      - foreach: {b: [duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "{b}_max_{e}_{port}"
+        expr: "where(orig({b}_min_{e}_{port}) >= orig({b}_sum_{e}_{port}), {b}_sum_{e}_{port}, min(max(orig({b}_max_{e}_{port}), safe_div((({b}_sum_{e}_{port}) - orig({b}_min_{e}_{port})), ceil(safe_div(orig({b}_sum_{e}_{port}) - orig({b}_min_{e}_{port}), orig({b}_max_{e}_{port}), 0) - 1.0e-9), 0)), max(U_{b}_{e}_{port}, orig({b}_max_{e}_{port}))))"
+      - foreach: {b: [bytes_out, pkts_out, duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "{b}_min_{e}_{port}"
+        expr: "where(orig({b}_min_{e}_{port}) >= orig({b}_sum_{e}_{port}), {b}_sum_{e}_{port}, orig({b}_min_{e}_{port}))"
+      # (4) protokol: eklenen bayt orijinal protokol paylarıyla; kalan TCP'ye (TCP yoksa UDP'ye)
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "icmp_sum_{e}_{port}"
+        expr: >-
+          orig(icmp_sum_{e}_{port}) + where(orig(tcp_sum_{e}_{port}) > 0 or orig(udp_sum_{e}_{port}) > 0,
+            floor((bytes_out_sum_{e}_{port} - orig(bytes_out_sum_{e}_{port})) * safe_div(orig(icmp_sum_{e}_{port}), orig(tcp_sum_{e}_{port}) + orig(udp_sum_{e}_{port}) + orig(icmp_sum_{e}_{port}), 0)),
+            bytes_out_sum_{e}_{port} - orig(bytes_out_sum_{e}_{port}))
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "udp_sum_{e}_{port}"
+        expr: >-
+          orig(udp_sum_{e}_{port}) + where(orig(tcp_sum_{e}_{port}) > 0,
+            floor((bytes_out_sum_{e}_{port} - orig(bytes_out_sum_{e}_{port})) * safe_div(orig(udp_sum_{e}_{port}), orig(tcp_sum_{e}_{port}) + orig(udp_sum_{e}_{port}) + orig(icmp_sum_{e}_{port}), 0)),
+            bytes_out_sum_{e}_{port} - orig(bytes_out_sum_{e}_{port}) - (icmp_sum_{e}_{port} - orig(icmp_sum_{e}_{port})))
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "tcp_sum_{e}_{port}"
+        expr: "bytes_in_sum_{e}_{port} + bytes_out_sum_{e}_{port} - udp_sum_{e}_{port} - icmp_sum_{e}_{port}"
+
+  # K2 (CTU) — G3 (karar, 2026-11-29; kapasite izdüşümü dahil).
+  # Tehdit modeli: saldırgan yalnız MEVCUT bağlantılara dolgu, ek paket ve gecikme ekler (UNSW'deki ct_* sabitliğinin karşılığı).
+  # Temel (perturb) 108 toplam; min/max ve protokol toplamları onarımla. K2 = K_generic + kurallar (yan etki sütunu yok → K2 ⊆ K_generic).
+  K2:
+    extends: K_generic
+    description: K_generic + dolgu/gecikme (mevcut bağlantılar) + göreli bütçe + sıfır kuralı + port düzeyi protokol + OTHER paket boyu
+    perturb: ['bytes_out_sum_*', 'pkts_out_sum_*', 'duration_sum_*']
+    add_relations:
+      - foreach: {b: [bytes_out, pkts_out, duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        name: "butce_{b}_{e}_{port}"
+        expr: "orig({b}_sum_{e}_{port}) == 0 or {b}_sum_{e}_{port} <= {beta} * orig({b}_sum_{e}_{port})"
+        atol: 1.0e-9
+      - foreach: {b: [bytes_out, pkts_out, duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        name: "sifir_{b}_{e}_{port}"
+        expr: "orig({b}_sum_{e}_{port}) != 0 or {b}_sum_{e}_{port} == 0"
+      - foreach: {b: [bytes_out, pkts_out, duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        name: "artis_max_{b}_{e}_{port}"
+        expr: "{b}_max_{e}_{port} - orig({b}_max_{e}_{port}) <= {b}_sum_{e}_{port} - orig({b}_sum_{e}_{port})"
+        atol: 1.0e-6
+      - foreach: {b: [bytes_out, pkts_out, duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        name: "artis_min_{b}_{e}_{port}"
+        expr: "{b}_min_{e}_{port} - orig({b}_min_{e}_{port}) <= {b}_sum_{e}_{port} - orig({b}_sum_{e}_{port})"
+        atol: 1.0e-6
+      - foreach: {b: [bytes_out, pkts_out, duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        name: "tek_baglanti_{b}_{e}_{port}"
+        expr: "orig({b}_min_{e}_{port}) != orig({b}_sum_{e}_{port}) or ({b}_min_{e}_{port} == {b}_sum_{e}_{port} and {b}_max_{e}_{port} == {b}_sum_{e}_{port})"
+        atol: 1.0e-6
+      - foreach: {b: [bytes_out, pkts_out, duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        name: "coklu_baglanti_{b}_{e}_{port}"
+        expr: "orig({b}_min_{e}_{port}) == orig({b}_sum_{e}_{port}) or {b}_min_{e}_{port} + {b}_max_{e}_{port} <= {b}_sum_{e}_{port}"
+        atol: 1.0e-6
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        name: "bayt_paket_{e}_{port}"
+        expr: "pkts_out_sum_{e}_{port} > 0 or bytes_out_sum_{e}_{port} == 0"
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        name: "protokol_port_{e}_{port}"
+        expr: "tcp_sum_{e}_{port} + udp_sum_{e}_{port} + icmp_sum_{e}_{port} == bytes_in_sum_{e}_{port} + bytes_out_sum_{e}_{port}"
+      - foreach: {p: [tcp, udp, icmp], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        name: "protokol_sabit_{p}_{e}_{port}"
+        expr: "orig({p}_sum_{e}_{port}) != 0 or {p}_sum_{e}_{port} == 0"
+      - foreach: {e: [s, d]}
+        name: "paket_boyu_{e}_OTHER"
+        expr: "safe_div(bytes_out_sum_{e}_OTHER, pkts_out_sum_{e}_OTHER, 0) <= 1500"
+    derived:
+      # (1) bütçe + sıfır kuralı (orig = 0 -> tavan 0)
+      - foreach: {b: [bytes_out, pkts_out], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "{b}_sum_{e}_{port}"
+        expr: "max(min({b}_sum_{e}_{port}, where(orig({b}_sum_{e}_{port}) > 0, floor({beta} * orig({b}_sum_{e}_{port}) + 1.0e-9), 0)), orig({b}_sum_{e}_{port}))"
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "duration_sum_{e}_{port}"
+        expr: "max(min(duration_sum_{e}_{port}, where(orig(duration_sum_{e}_{port}) > 0, {beta} * orig(duration_sum_{e}_{port}), 0)), orig(duration_sum_{e}_{port}))"
+      - foreach: {c: [duration_sum_d_8, duration_sum_d_25, duration_sum_s_135, duration_sum_d_135, duration_sum_d_138, duration_sum_d_445]}
+        target: "{c}"
+        expr: "floor({c} + 1.0e-9)"
+      # (1b) kapasite: eklenen trafik mevcut bağlantılara, hiçbir bağlantı üst sınırı aşmadan sığmalı
+      - foreach: {b: [bytes_out, pkts_out, duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "{b}_sum_{e}_{port}"
+        expr: "max(min({b}_sum_{e}_{port}, where(orig({b}_min_{e}_{port}) >= orig({b}_sum_{e}_{port}), max(U_{b}_{e}_{port}, orig({b}_max_{e}_{port})), orig({b}_min_{e}_{port}) + ceil(safe_div(orig({b}_sum_{e}_{port}) - orig({b}_min_{e}_{port}), orig({b}_max_{e}_{port}), 0) - 1.0e-9) * max(U_{b}_{e}_{port}, orig({b}_max_{e}_{port})))), orig({b}_sum_{e}_{port}))"
+      # (2) paket boyu <= 1500 yalnız artırarak: bütçe içinde paket ekle, yetmezse dolguyu kıs
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "pkts_out_sum_{e}_{port}"
+        expr: "max(pkts_out_sum_{e}_{port}, min(ceil(bytes_out_sum_{e}_{port} / 1500), max(min(where(orig(pkts_out_sum_{e}_{port}) > 0, floor({beta} * orig(pkts_out_sum_{e}_{port}) + 1.0e-9), 0), where(orig(pkts_out_min_{e}_{port}) >= orig(pkts_out_sum_{e}_{port}), max(U_pkts_out_{e}_{port}, orig(pkts_out_max_{e}_{port})), orig(pkts_out_min_{e}_{port}) + ceil(safe_div(orig(pkts_out_sum_{e}_{port}) - orig(pkts_out_min_{e}_{port}), orig(pkts_out_max_{e}_{port}), 0) - 1.0e-9) * max(U_pkts_out_{e}_{port}, orig(pkts_out_max_{e}_{port})))), orig(pkts_out_sum_{e}_{port}))))"
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "bytes_out_sum_{e}_{port}"
+        expr: "max(orig(bytes_out_sum_{e}_{port}), min(bytes_out_sum_{e}_{port}, floor(1500 * pkts_out_sum_{e}_{port})))"
+      # (3) min/max: tek bağlantıda min = max = sum; çoklu bağlantıda en küçük bağlantı sabit, artış diğer (en az k) bağlantıya eşit yayılır
+      - foreach: {b: [bytes_out, pkts_out], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "{b}_max_{e}_{port}"
+        expr: "where(orig({b}_min_{e}_{port}) >= orig({b}_sum_{e}_{port}), {b}_sum_{e}_{port}, min(max(orig({b}_max_{e}_{port}), ceil(safe_div((({b}_sum_{e}_{port}) - orig({b}_min_{e}_{port})), ceil(safe_div(orig({b}_sum_{e}_{port}) - orig({b}_min_{e}_{port}), orig({b}_max_{e}_{port}), 0) - 1.0e-9), 0) - 1.0e-9)), max(U_{b}_{e}_{port}, orig({b}_max_{e}_{port}))))"
+      - foreach: {b: [duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "{b}_max_{e}_{port}"
+        expr: "where(orig({b}_min_{e}_{port}) >= orig({b}_sum_{e}_{port}), {b}_sum_{e}_{port}, min(max(orig({b}_max_{e}_{port}), safe_div((({b}_sum_{e}_{port}) - orig({b}_min_{e}_{port})), ceil(safe_div(orig({b}_sum_{e}_{port}) - orig({b}_min_{e}_{port}), orig({b}_max_{e}_{port}), 0) - 1.0e-9), 0)), max(U_{b}_{e}_{port}, orig({b}_max_{e}_{port}))))"
+      - foreach: {b: [bytes_out, pkts_out, duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "{b}_min_{e}_{port}"
+        expr: "where(orig({b}_min_{e}_{port}) >= orig({b}_sum_{e}_{port}), {b}_sum_{e}_{port}, orig({b}_min_{e}_{port}))"
+      # (4) protokol: eklenen bayt orijinal protokol paylarıyla; kalan TCP'ye (TCP yoksa UDP'ye)
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "icmp_sum_{e}_{port}"
+        expr: >-
+          orig(icmp_sum_{e}_{port}) + where(orig(tcp_sum_{e}_{port}) > 0 or orig(udp_sum_{e}_{port}) > 0,
+            floor((bytes_out_sum_{e}_{port} - orig(bytes_out_sum_{e}_{port})) * safe_div(orig(icmp_sum_{e}_{port}), orig(tcp_sum_{e}_{port}) + orig(udp_sum_{e}_{port}) + orig(icmp_sum_{e}_{port}), 0)),
+            bytes_out_sum_{e}_{port} - orig(bytes_out_sum_{e}_{port}))
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "udp_sum_{e}_{port}"
+        expr: >-
+          orig(udp_sum_{e}_{port}) + where(orig(tcp_sum_{e}_{port}) > 0,
+            floor((bytes_out_sum_{e}_{port} - orig(bytes_out_sum_{e}_{port})) * safe_div(orig(udp_sum_{e}_{port}), orig(tcp_sum_{e}_{port}) + orig(udp_sum_{e}_{port}) + orig(icmp_sum_{e}_{port}), 0)),
+            bytes_out_sum_{e}_{port} - orig(bytes_out_sum_{e}_{port}) - (icmp_sum_{e}_{port} - orig(icmp_sum_{e}_{port})))
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "tcp_sum_{e}_{port}"
+        expr: "bytes_in_sum_{e}_{port} + bytes_out_sum_{e}_{port} - udp_sum_{e}_{port} - icmp_sum_{e}_{port}"
+
+  # 2×2 keşifsel ayrıştırma hücresi (karar, 2026-11-30; docs/analiz_plani.md değişiklik kaydı):
+  # K_generic denetimi + K2'nin göreli bütçesi; K2'nin diğer kuralları EKLENMEZ. Onarım K_generic_onarimli ile aynı, yalnız
+  # bütçe tavanı sabit (bütçesiz) değer yerine {beta}; saldırı yapılandırması da onarimli ile aynı.
+  K_generic_butce:
+    extends: K_generic
+    description: K_generic + göreli bütçe β (2×2 ayrıştırma; K2 kuralları yok)
+    perturb: ['bytes_out_sum_*', 'pkts_out_sum_*', 'duration_sum_*']
+    add_relations:
+      - foreach: {b: [bytes_out, pkts_out, duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        name: "butce_{b}_{e}_{port}"
+        expr: "orig({b}_sum_{e}_{port}) == 0 or {b}_sum_{e}_{port} <= {beta} * orig({b}_sum_{e}_{port})"
+        atol: 1.0e-9
+    derived:
+      # (1) bütçe + sıfır kuralı (orig = 0 -> tavan 0)
+      - foreach: {b: [bytes_out, pkts_out], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "{b}_sum_{e}_{port}"
+        expr: "max(min({b}_sum_{e}_{port}, where(orig({b}_sum_{e}_{port}) > 0, floor({beta} * orig({b}_sum_{e}_{port}) + 1.0e-9), 0)), orig({b}_sum_{e}_{port}))"
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "duration_sum_{e}_{port}"
+        expr: "max(min(duration_sum_{e}_{port}, where(orig(duration_sum_{e}_{port}) > 0, {beta} * orig(duration_sum_{e}_{port}), 0)), orig(duration_sum_{e}_{port}))"
+      - foreach: {c: [duration_sum_d_8, duration_sum_d_25, duration_sum_s_135, duration_sum_d_135, duration_sum_d_138, duration_sum_d_445]}
+        target: "{c}"
+        expr: "floor({c} + 1.0e-9)"
+      # (1b) kapasite: eklenen trafik mevcut bağlantılara, hiçbir bağlantı üst sınırı aşmadan sığmalı
+      - foreach: {b: [bytes_out, pkts_out, duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "{b}_sum_{e}_{port}"
+        expr: "max(min({b}_sum_{e}_{port}, where(orig({b}_min_{e}_{port}) >= orig({b}_sum_{e}_{port}), max(U_{b}_{e}_{port}, orig({b}_max_{e}_{port})), orig({b}_min_{e}_{port}) + ceil(safe_div(orig({b}_sum_{e}_{port}) - orig({b}_min_{e}_{port}), orig({b}_max_{e}_{port}), 0) - 1.0e-9) * max(U_{b}_{e}_{port}, orig({b}_max_{e}_{port})))), orig({b}_sum_{e}_{port}))"
+      # (2) paket boyu <= 1500 yalnız artırarak: bütçe içinde paket ekle, yetmezse dolguyu kıs
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "pkts_out_sum_{e}_{port}"
+        expr: "max(pkts_out_sum_{e}_{port}, min(ceil(bytes_out_sum_{e}_{port} / 1500), max(min(where(orig(pkts_out_sum_{e}_{port}) > 0, floor({beta} * orig(pkts_out_sum_{e}_{port}) + 1.0e-9), 0), where(orig(pkts_out_min_{e}_{port}) >= orig(pkts_out_sum_{e}_{port}), max(U_pkts_out_{e}_{port}, orig(pkts_out_max_{e}_{port})), orig(pkts_out_min_{e}_{port}) + ceil(safe_div(orig(pkts_out_sum_{e}_{port}) - orig(pkts_out_min_{e}_{port}), orig(pkts_out_max_{e}_{port}), 0) - 1.0e-9) * max(U_pkts_out_{e}_{port}, orig(pkts_out_max_{e}_{port})))), orig(pkts_out_sum_{e}_{port}))))"
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "bytes_out_sum_{e}_{port}"
+        expr: "max(orig(bytes_out_sum_{e}_{port}), min(bytes_out_sum_{e}_{port}, floor(1500 * pkts_out_sum_{e}_{port})))"
+      # (3) min/max: tek bağlantıda min = max = sum; çoklu bağlantıda en küçük bağlantı sabit, artış diğer (en az k) bağlantıya eşit yayılır
+      - foreach: {b: [bytes_out, pkts_out], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "{b}_max_{e}_{port}"
+        expr: "where(orig({b}_min_{e}_{port}) >= orig({b}_sum_{e}_{port}), {b}_sum_{e}_{port}, min(max(orig({b}_max_{e}_{port}), ceil(safe_div((({b}_sum_{e}_{port}) - orig({b}_min_{e}_{port})), ceil(safe_div(orig({b}_sum_{e}_{port}) - orig({b}_min_{e}_{port}), orig({b}_max_{e}_{port}), 0) - 1.0e-9), 0) - 1.0e-9)), max(U_{b}_{e}_{port}, orig({b}_max_{e}_{port}))))"
+      - foreach: {b: [duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "{b}_max_{e}_{port}"
+        expr: "where(orig({b}_min_{e}_{port}) >= orig({b}_sum_{e}_{port}), {b}_sum_{e}_{port}, min(max(orig({b}_max_{e}_{port}), safe_div((({b}_sum_{e}_{port}) - orig({b}_min_{e}_{port})), ceil(safe_div(orig({b}_sum_{e}_{port}) - orig({b}_min_{e}_{port}), orig({b}_max_{e}_{port}), 0) - 1.0e-9), 0)), max(U_{b}_{e}_{port}, orig({b}_max_{e}_{port}))))"
+      - foreach: {b: [bytes_out, pkts_out, duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "{b}_min_{e}_{port}"
+        expr: "where(orig({b}_min_{e}_{port}) >= orig({b}_sum_{e}_{port}), {b}_sum_{e}_{port}, orig({b}_min_{e}_{port}))"
+      # (4) protokol: eklenen bayt orijinal protokol paylarıyla; kalan TCP'ye (TCP yoksa UDP'ye)
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "icmp_sum_{e}_{port}"
+        expr: >-
+          orig(icmp_sum_{e}_{port}) + where(orig(tcp_sum_{e}_{port}) > 0 or orig(udp_sum_{e}_{port}) > 0,
+            floor((bytes_out_sum_{e}_{port} - orig(bytes_out_sum_{e}_{port})) * safe_div(orig(icmp_sum_{e}_{port}), orig(tcp_sum_{e}_{port}) + orig(udp_sum_{e}_{port}) + orig(icmp_sum_{e}_{port}), 0)),
+            bytes_out_sum_{e}_{port} - orig(bytes_out_sum_{e}_{port}))
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "udp_sum_{e}_{port}"
+        expr: >-
+          orig(udp_sum_{e}_{port}) + where(orig(tcp_sum_{e}_{port}) > 0,
+            floor((bytes_out_sum_{e}_{port} - orig(bytes_out_sum_{e}_{port})) * safe_div(orig(udp_sum_{e}_{port}), orig(tcp_sum_{e}_{port}) + orig(udp_sum_{e}_{port}) + orig(icmp_sum_{e}_{port}), 0)),
+            bytes_out_sum_{e}_{port} - orig(bytes_out_sum_{e}_{port}) - (icmp_sum_{e}_{port} - orig(icmp_sum_{e}_{port})))
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "tcp_sum_{e}_{port}"
+        expr: "bytes_in_sum_{e}_{port} + bytes_out_sum_{e}_{port} - udp_sum_{e}_{port} - icmp_sum_{e}_{port}"
+
+  # 2×2 keşifsel ayrıştırma hücresi (karar, 2026-11-30): K2'nin AYNEN kopyası, yalnız
+  # {beta} yerine {beta_sinirsiz}. Böylece dört hücre tek koşuda, aynı saldırı çıktı kümesiyle puanlanır.
+  K2_butcesiz:
+    extends: K_generic
+    description: K2'nin bütçesiz kopyası (β = beta_sinirsiz; 2×2 ayrıştırma)
+    perturb: ['bytes_out_sum_*', 'pkts_out_sum_*', 'duration_sum_*']
+    add_relations:
+      - foreach: {b: [bytes_out, pkts_out, duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        name: "butce_{b}_{e}_{port}"
+        expr: "orig({b}_sum_{e}_{port}) == 0 or {b}_sum_{e}_{port} <= {beta_sinirsiz} * orig({b}_sum_{e}_{port})"
+        atol: 1.0e-9
+      - foreach: {b: [bytes_out, pkts_out, duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        name: "sifir_{b}_{e}_{port}"
+        expr: "orig({b}_sum_{e}_{port}) != 0 or {b}_sum_{e}_{port} == 0"
+      - foreach: {b: [bytes_out, pkts_out, duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        name: "artis_max_{b}_{e}_{port}"
+        expr: "{b}_max_{e}_{port} - orig({b}_max_{e}_{port}) <= {b}_sum_{e}_{port} - orig({b}_sum_{e}_{port})"
+        atol: 1.0e-6
+      - foreach: {b: [bytes_out, pkts_out, duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        name: "artis_min_{b}_{e}_{port}"
+        expr: "{b}_min_{e}_{port} - orig({b}_min_{e}_{port}) <= {b}_sum_{e}_{port} - orig({b}_sum_{e}_{port})"
+        atol: 1.0e-6
+      - foreach: {b: [bytes_out, pkts_out, duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        name: "tek_baglanti_{b}_{e}_{port}"
+        expr: "orig({b}_min_{e}_{port}) != orig({b}_sum_{e}_{port}) or ({b}_min_{e}_{port} == {b}_sum_{e}_{port} and {b}_max_{e}_{port} == {b}_sum_{e}_{port})"
+        atol: 1.0e-6
+      - foreach: {b: [bytes_out, pkts_out, duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        name: "coklu_baglanti_{b}_{e}_{port}"
+        expr: "orig({b}_min_{e}_{port}) == orig({b}_sum_{e}_{port}) or {b}_min_{e}_{port} + {b}_max_{e}_{port} <= {b}_sum_{e}_{port}"
+        atol: 1.0e-6
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        name: "bayt_paket_{e}_{port}"
+        expr: "pkts_out_sum_{e}_{port} > 0 or bytes_out_sum_{e}_{port} == 0"
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        name: "protokol_port_{e}_{port}"
+        expr: "tcp_sum_{e}_{port} + udp_sum_{e}_{port} + icmp_sum_{e}_{port} == bytes_in_sum_{e}_{port} + bytes_out_sum_{e}_{port}"
+      - foreach: {p: [tcp, udp, icmp], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        name: "protokol_sabit_{p}_{e}_{port}"
+        expr: "orig({p}_sum_{e}_{port}) != 0 or {p}_sum_{e}_{port} == 0"
+      - foreach: {e: [s, d]}
+        name: "paket_boyu_{e}_OTHER"
+        expr: "safe_div(bytes_out_sum_{e}_OTHER, pkts_out_sum_{e}_OTHER, 0) <= 1500"
+    derived:
+      # (1) bütçe + sıfır kuralı (orig = 0 -> tavan 0)
+      - foreach: {b: [bytes_out, pkts_out], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "{b}_sum_{e}_{port}"
+        expr: "max(min({b}_sum_{e}_{port}, where(orig({b}_sum_{e}_{port}) > 0, floor({beta_sinirsiz} * orig({b}_sum_{e}_{port}) + 1.0e-9), 0)), orig({b}_sum_{e}_{port}))"
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "duration_sum_{e}_{port}"
+        expr: "max(min(duration_sum_{e}_{port}, where(orig(duration_sum_{e}_{port}) > 0, {beta_sinirsiz} * orig(duration_sum_{e}_{port}), 0)), orig(duration_sum_{e}_{port}))"
+      - foreach: {c: [duration_sum_d_8, duration_sum_d_25, duration_sum_s_135, duration_sum_d_135, duration_sum_d_138, duration_sum_d_445]}
+        target: "{c}"
+        expr: "floor({c} + 1.0e-9)"
+      # (1b) kapasite: eklenen trafik mevcut bağlantılara, hiçbir bağlantı üst sınırı aşmadan sığmalı
+      - foreach: {b: [bytes_out, pkts_out, duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "{b}_sum_{e}_{port}"
+        expr: "max(min({b}_sum_{e}_{port}, where(orig({b}_min_{e}_{port}) >= orig({b}_sum_{e}_{port}), max(U_{b}_{e}_{port}, orig({b}_max_{e}_{port})), orig({b}_min_{e}_{port}) + ceil(safe_div(orig({b}_sum_{e}_{port}) - orig({b}_min_{e}_{port}), orig({b}_max_{e}_{port}), 0) - 1.0e-9) * max(U_{b}_{e}_{port}, orig({b}_max_{e}_{port})))), orig({b}_sum_{e}_{port}))"
+      # (2) paket boyu <= 1500 yalnız artırarak: bütçe içinde paket ekle, yetmezse dolguyu kıs
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "pkts_out_sum_{e}_{port}"
+        expr: "max(pkts_out_sum_{e}_{port}, min(ceil(bytes_out_sum_{e}_{port} / 1500), max(min(where(orig(pkts_out_sum_{e}_{port}) > 0, floor({beta_sinirsiz} * orig(pkts_out_sum_{e}_{port}) + 1.0e-9), 0), where(orig(pkts_out_min_{e}_{port}) >= orig(pkts_out_sum_{e}_{port}), max(U_pkts_out_{e}_{port}, orig(pkts_out_max_{e}_{port})), orig(pkts_out_min_{e}_{port}) + ceil(safe_div(orig(pkts_out_sum_{e}_{port}) - orig(pkts_out_min_{e}_{port}), orig(pkts_out_max_{e}_{port}), 0) - 1.0e-9) * max(U_pkts_out_{e}_{port}, orig(pkts_out_max_{e}_{port})))), orig(pkts_out_sum_{e}_{port}))))"
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "bytes_out_sum_{e}_{port}"
+        expr: "max(orig(bytes_out_sum_{e}_{port}), min(bytes_out_sum_{e}_{port}, floor(1500 * pkts_out_sum_{e}_{port})))"
+      # (3) min/max: tek bağlantıda min = max = sum; çoklu bağlantıda en küçük bağlantı sabit, artış diğer (en az k) bağlantıya eşit yayılır
+      - foreach: {b: [bytes_out, pkts_out], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "{b}_max_{e}_{port}"
+        expr: "where(orig({b}_min_{e}_{port}) >= orig({b}_sum_{e}_{port}), {b}_sum_{e}_{port}, min(max(orig({b}_max_{e}_{port}), ceil(safe_div((({b}_sum_{e}_{port}) - orig({b}_min_{e}_{port})), ceil(safe_div(orig({b}_sum_{e}_{port}) - orig({b}_min_{e}_{port}), orig({b}_max_{e}_{port}), 0) - 1.0e-9), 0) - 1.0e-9)), max(U_{b}_{e}_{port}, orig({b}_max_{e}_{port}))))"
+      - foreach: {b: [duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "{b}_max_{e}_{port}"
+        expr: "where(orig({b}_min_{e}_{port}) >= orig({b}_sum_{e}_{port}), {b}_sum_{e}_{port}, min(max(orig({b}_max_{e}_{port}), safe_div((({b}_sum_{e}_{port}) - orig({b}_min_{e}_{port})), ceil(safe_div(orig({b}_sum_{e}_{port}) - orig({b}_min_{e}_{port}), orig({b}_max_{e}_{port}), 0) - 1.0e-9), 0)), max(U_{b}_{e}_{port}, orig({b}_max_{e}_{port}))))"
+      - foreach: {b: [bytes_out, pkts_out, duration], e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "{b}_min_{e}_{port}"
+        expr: "where(orig({b}_min_{e}_{port}) >= orig({b}_sum_{e}_{port}), {b}_sum_{e}_{port}, orig({b}_min_{e}_{port}))"
+      # (4) protokol: eklenen bayt orijinal protokol paylarıyla; kalan TCP'ye (TCP yoksa UDP'ye)
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "icmp_sum_{e}_{port}"
+        expr: >-
+          orig(icmp_sum_{e}_{port}) + where(orig(tcp_sum_{e}_{port}) > 0 or orig(udp_sum_{e}_{port}) > 0,
+            floor((bytes_out_sum_{e}_{port} - orig(bytes_out_sum_{e}_{port})) * safe_div(orig(icmp_sum_{e}_{port}), orig(tcp_sum_{e}_{port}) + orig(udp_sum_{e}_{port}) + orig(icmp_sum_{e}_{port}), 0)),
+            bytes_out_sum_{e}_{port} - orig(bytes_out_sum_{e}_{port}))
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "udp_sum_{e}_{port}"
+        expr: >-
+          orig(udp_sum_{e}_{port}) + where(orig(tcp_sum_{e}_{port}) > 0,
+            floor((bytes_out_sum_{e}_{port} - orig(bytes_out_sum_{e}_{port})) * safe_div(orig(udp_sum_{e}_{port}), orig(tcp_sum_{e}_{port}) + orig(udp_sum_{e}_{port}) + orig(icmp_sum_{e}_{port}), 0)),
+            bytes_out_sum_{e}_{port} - orig(bytes_out_sum_{e}_{port}) - (icmp_sum_{e}_{port} - orig(icmp_sum_{e}_{port})))
+      - foreach: {e: [s, d], port: [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993, OTHER]}
+        target: "tcp_sum_{e}_{port}"
+        expr: "bytes_in_sum_{e}_{port} + bytes_out_sum_{e}_{port} - udp_sum_{e}_{port} - icmp_sum_{e}_{port}"

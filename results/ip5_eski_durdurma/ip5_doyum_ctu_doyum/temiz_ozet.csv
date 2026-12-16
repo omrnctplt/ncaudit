@@ -1,0 +1,2 @@
+model,accuracy_mean,accuracy_std,precision_mean,precision_std,recall_mean,recall_std,f1_mean,f1_std,fpr_mean,fpr_std
+mlp,0.9996550597291312,,0.9874371859296482,,0.9656019656019657,,0.9763975155279503,,9.144947416552355e-05,

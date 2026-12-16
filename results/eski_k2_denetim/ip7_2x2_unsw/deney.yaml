@@ -1,0 +1,21 @@
+# 2×2 keşifsel ayrıştırma (kurallar × göreli bütçe), karar (2026-11-30).
+# Ön kayıtlı test DEĞİL; betimsel/keşifsel (docs/analiz_plani.md değişiklik kaydı 2026-11-30). Yalnız MLP.
+# Hücreler (birleşik skor; dört hücre TEK koşuda, aynı saldırı çıktı kümesiyle puanlanır):
+#   K_generic (bütçesiz) = K_generic        K_generic + bütçe (β = 2) = K_generic_butce
+#   K2 (bütçesiz, β = 10⁶) = K2_butcesiz    K2 + bütçe (β = 2)        = K2
+# K0 saldırısı çıkarıldı: çıktıları başka hiçbir seviyede geçerli değil (ana deney, k0_katki.csv = 0).
+# Saldırı ayarları ana deneyle aynı; K_generic_butce, K_generic'in ayarını kullanır.
+name: ip7_2x2_unsw
+dataset: configs/datasets/unsw_nb15.yaml
+split: {method: stratified, test_size: 0.3, val_size: 0.1428571}
+split_seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+models: [mlp]
+model_seed: 42
+attack: {eps: 0.15, steps: 50, restarts: 5, max_samples: 5000}
+levels:
+  K1:                 {mode: duz}
+  K_generic:          {mode: duz, penalty: 1.0}
+  K_generic_onarimli: {mode: duz, penalty: 0.1}
+  K_generic_butce:    {mode: duz, penalty: 1.0}
+  K2:                 {mode: turevli}
+  K2_butcesiz:        {mode: turevli}            # K2'nin bütçesiz kopyası (β = 10⁶)

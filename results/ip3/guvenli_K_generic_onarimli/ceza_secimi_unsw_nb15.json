@@ -1,0 +1,73 @@
+{
+  "veri": "unsw_nb15",
+  "seviye": "K_generic_onarimli",
+  "ornek_train_yakalanan": 274,
+  "eps": 0.15,
+  "denemeler": [
+    {
+      "mod": "duz",
+      "lambda": 0.0,
+      "kacis_%": 45.985,
+      "gecerli_kacis_%": 26.277,
+      "gecerli_%": 72.628,
+      "sure_s": 1.2
+    },
+    {
+      "mod": "duz",
+      "lambda": 0.1,
+      "kacis_%": 47.81,
+      "gecerli_kacis_%": 27.007,
+      "gecerli_%": 72.993,
+      "sure_s": 3.1
+    },
+    {
+      "mod": "duz",
+      "lambda": 1.0,
+      "kacis_%": 47.81,
+      "gecerli_kacis_%": 27.007,
+      "gecerli_%": 72.993,
+      "sure_s": 4.2
+    },
+    {
+      "mod": "turevli",
+      "lambda": 0.0,
+      "kacis_%": 50.365,
+      "gecerli_kacis_%": 3.65,
+      "gecerli_%": 38.686,
+      "sure_s": 6.5
+    },
+    {
+      "mod": "turevli",
+      "lambda": 0.1,
+      "kacis_%": 49.635,
+      "gecerli_kacis_%": 1.825,
+      "gecerli_%": 34.672,
+      "sure_s": 6.6
+    },
+    {
+      "mod": "turevli",
+      "lambda": 1.0,
+      "kacis_%": 48.905,
+      "gecerli_kacis_%": 1.825,
+      "gecerli_%": 35.401,
+      "sure_s": 6.8
+    }
+  ],
+  "guvenli_tohumlar": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "deney_val": 0.1428571,
+  "secilen": {
+    "mod": "duz",
+    "lambda": 0.1
+  }
+}

@@ -1,0 +1,305 @@
+# UNSW-NB15 — veri seti ve kısıt tanımı (ncaudit)
+# Kaynaklar: docs/tehdit_modeli.md v1.2 (K1, K2), docs/karar_k_generic.md (K_generic; Ömer onayı 2026-11-28),
+#            önceki çalışma (veri kararları), docs/m1_ozellik_alt_kumesi.md (42 özellik).
+# Bütün kurallar ORİJİNAL birimlerde yazılır. Ölçekleme/one-hot model tarafında, yalnız train'e fit edilerek yapılır.
+schema_version: 1
+
+dataset:
+  name: unsw_nb15
+  files:
+    - data/raw/UNSW_NB15_training-set.csv
+    - data/raw/UNSW_NB15_testing-set.csv
+  label: label
+  positive: 1
+  exclude: [id, attack_cat]            # id: satır numarası; attack_cat: etiketin ayrıntısı (sızıntı) — raporda kırılım için
+  categorical: [proto, service, state]
+  deduplicate: true                    # karar 2026-11-07 (seçenek B): 42 özellik + label üzerinden
+  split: {method: stratified, test_size: 0.3, val_size: 0.0, seed: 42}   # pilot yapılandırması (kabul testi)
+
+params:
+  beta: 2                              # göreli bütçe (ana sonuç); deneyde 1.1, 1.5, 5 ile değiştirilir.
+  beta_sinirsiz: 1000000                # yalnız K2_butcesiz (2×2 keşifsel ayrıştırma, 2026-11-30); β = 10⁶ deneyiyle aynı
+                                       # β = ∞ (bütçesiz) için sayı verilemez: bütçe kuralları olmayan ayrı bir seviye gerekir.
+
+# Yalnız TRAIN verisinden tahmin edilen sabitler (zayıf/oran kuralları için ölçek; önceki çalışma tablosundaki "ölçek").
+# Tahminci: hedef / formül oranının medyanı, iki tarafın da > 0 olduğu satırlarda (eski estimate_scale ile aynı).
+fit:
+  sload_olcek:  {median: "sload / (sbytes / dur)",        where: "dur > 0 and sbytes > 0 and sload > 0"}
+  dload_olcek:  {median: "dload / (dbytes / dur)",        where: "dur > 0 and dbytes > 0 and dload > 0"}
+  sinpkt_olcek: {median: "sinpkt / (dur / (spkts - 1))",  where: "spkts > 1 and dur > 0 and sinpkt > 0"}
+  dinpkt_olcek: {median: "dinpkt / (dur / (dpkts - 1))",  where: "dpkts > 1 and dur > 0 and dinpkt > 0"}
+
+features:
+  defaults: {type: auto}               # train'de tüm değerleri tamsayı olan sütun int, diğerleri real; metin sütun cat
+
+levels:
+  # K0: kısıtsız referans (yalnız ε-topu; [0,1] = train sınırları)
+  K0:
+    description: Kısıtsız (yalnız train sınırları)
+    mutable: ['*']
+    bounds: data
+
+  # K1: değiştirilebilirlik maskesi + yalnızca artırılabilir + sınırlar (tehdit modeli v1.0, Bölüm 5)
+  K1:
+    description: Maske + yalnızca artırılabilir + sınırlar
+    mutable: [dur, spkts, sbytes, sjit, ackdat, tcprtt, smean, sload, rate, sinpkt]   # A + S
+    increase_only: [dur, spkts, sbytes, sjit, ackdat, tcprtt]                         # A
+    bounds: data
+
+  # K1 + göreli bütçe: pilot ve kabul testinin K1'i (önceki çalışma; "K1'de ayrıca tcprtt")
+  K1_butce:
+    extends: K1
+    description: K1 + göreli bütçe β + TCP kuralı (pilot/kabul testi yapılandırması)
+    relations:
+      - foreach: {c: [dur, spkts, sbytes, sjit, ackdat, tcprtt]}
+        name: "butce_{c}"          # eski budget_ok gibi: orig = 0 ise değer 0 kalmalı
+        expr: "{c} <= {beta} * orig({c})"
+        atol: 1.0e-9
+      - name: tcp_disi_sabit           # pilotta K1'de de uygulanıyordu (eski pgd: "level != K0" için)
+        expr: "proto == 'tcp' or (ackdat == orig(ackdat) and tcprtt == orig(tcprtt))"
+        atol: 1.0e-9
+    derived:                           # onarım: bütçe tavanı (orig = 0 ise tavan 0: eski koddaki gibi) + TCP kuralı
+      - foreach: {c: [dur, spkts, sbytes, sjit, ackdat, tcprtt]}
+        target: "{c}"
+        expr: "max(min({c}, {beta} * orig({c})), orig({c}))"
+      - foreach: {c: [ackdat, tcprtt]}
+        target: "{c}"
+        expr: "where(proto == 'tcp', {c}, orig({c}))"
+
+  # K_generic: TabularBench kısıt türleriyle, köken ilkesine göre (docs/karar_k_generic.md, Karar 2)
+  K_generic:
+    extends: K1
+    description: K1 + tamsayı tipi + veride kesin sağlanan ilişkiler + üst paket boyu (TabularBench türleri)
+    enforce_types: true
+    relations:
+      - name: tcprtt_tanimi            # CTU g1/g2 toplam eşitliği türünden
+        expr: "tcprtt == synack + ackdat"
+        atol: 1.0e-6
+        rtol: 0.01
+      - name: smean_tanimi
+        expr: "spkts == 0 or smean == round_half_up(sbytes / spkts)"
+      - name: dmean_tanimi             # sütunlar değiştirilemez; eksiksizlik için
+        expr: "dpkts == 0 or dmean == round_half_up(dbytes / dpkts)"
+      - name: rate_tanimi
+        expr: "dur == 0 or rate == (spkts + dpkts - 1) / dur"
+        rtol: 0.01
+      - name: paket_ust                # CTU: SafeDivision(bytes, pkts, 0) <= 1500 karşılığı; 1504 = train maksimumu (v1.1)
+        expr: "spkts == 0 or sbytes <= 1504 * spkts"
+    derived:                           # onarım: yalnız EŞİTLİK kısıtları yeniden hesaplanır (TabularBench ConstraintsFixer gibi);
+                                       # eşitsizlikler (paket_ust) saldırının ceza terimine bırakılır
+      - target: smean
+        expr: "where(spkts > 0, round_half_up(safe_div(sbytes, spkts, 1)), 0)"
+      - target: rate
+        expr: "where(dur > 0, safe_div(spkts + dpkts - 1, dur, 0), orig(rate))"
+      - target: tcprtt
+        expr: "synack + ackdat"
+
+  # Saldırı yapılandırması (denetim = K_generic, AYNEN; karar, 2026-11-29): yalnız temel sütunlar
+  # pertürbe edilir; smean, rate, tcprtt K_generic'in eşitlik onarımıyla (devralınır). sload ve sinpkt orijinalinde kalır.
+  K_generic_onarimli:
+    extends: K_generic
+    description: K_generic denetimi; yalnız temel sütunlar pertürbe edilir (saldırı yapılandırması)
+    perturb: [dur, spkts, sbytes, sjit, ackdat]
+
+  # K2: NIDS'e özgü (tehdit modeli v1.2). K2, K_generic'in tam alt kümesi DEĞİLDİR: yan etki sütunları (dload, dinpkt)
+  # onarımla değişir.
+  K2:
+    extends: K_generic
+    description: K_generic + alt paket boyu + göreli bütçe + sıfır kuralı + TCP kuralı; türetilmişler onarımla
+    mutable: [dur, spkts, sbytes, sjit, ackdat, tcprtt, smean, sload, rate, sinpkt, dload, dinpkt]   # T + R + Y
+    perturb: [dur, spkts, sbytes, sjit, ackdat]                                                       # T
+    increase_only: [dur, spkts, sbytes, sjit, ackdat, tcprtt]
+    add_relations:
+      - name: paket_alt                # v1.1: 24 = train minimumu
+        expr: "spkts == 0 or sbytes >= 24 * spkts"
+      - foreach: {c: [dur, spkts, sbytes, sjit, ackdat]}
+        name: "butce_{c}"
+        expr: "orig({c}) == 0 or {c} <= {beta} * orig({c})"
+        atol: 1.0e-9
+      - foreach: {c: [dur, spkts, sbytes, sjit, ackdat]}
+        name: "sifir_{c}"
+        expr: "orig({c}) != 0 or {c} == 0"
+      - name: tcp_disi_sabit           # RFC 9293: TCP olmayan akışta el sıkışma süreleri tanımsız
+        expr: "proto == 'tcp' or (ackdat == orig(ackdat) and tcprtt == orig(tcprtt))"
+        atol: 1.0e-9
+      # Türetilmiş (R) ve yan etki (Y) sütunları: onarımın oran koruyan formülüne EŞİT olmalı (karar,
+      # 2026-11-30; hata düzeltmesi: denetleyici bu sütunları yalnız train sınırıyla sınıyordu). Bağlı temel sütunlar
+      # değişmediyse orijinal değer de kabul edilir (temiz veride dur = 0 iken sinpkt > 0 olan 3 satır: formül orada özdeşlik değil).
+      - name: sload_oran
+        expr: "(sload == orig(sload) and sbytes == orig(sbytes) and dur == orig(dur)) or sload == where(orig(dur) > 0 and orig(sbytes) > 0 and dur > 0, orig(sload) * safe_div(sbytes, dur, 0) / safe_div(orig(sbytes), orig(dur), 1), where(dur > 0, sload_olcek * safe_div(sbytes, dur, 0), orig(sload)))"
+        rtol: 0.01
+      - name: dload_oran
+        expr: "(dload == orig(dload) and dbytes == orig(dbytes) and dur == orig(dur)) or dload == where(orig(dur) > 0 and orig(dbytes) > 0 and dur > 0, orig(dload) * safe_div(dbytes, dur, 0) / safe_div(orig(dbytes), orig(dur), 1), where(dur > 0, dload_olcek * safe_div(dbytes, dur, 0), orig(dload)))"
+        rtol: 0.01
+      - name: sinpkt_oran
+        expr: "(sinpkt == orig(sinpkt) and dur == orig(dur) and spkts == orig(spkts)) or sinpkt == where(orig(spkts) > 1 and orig(dur) > 0 and spkts > 1, orig(sinpkt) * safe_div(dur, spkts - 1, 0) / safe_div(orig(dur), orig(spkts) - 1, 1), where(spkts > 1, sinpkt_olcek * safe_div(dur, spkts - 1, 0), orig(sinpkt)))"
+        rtol: 0.01
+      - name: dinpkt_oran
+        expr: "(dinpkt == orig(dinpkt) and dur == orig(dur) and dpkts == orig(dpkts)) or dinpkt == where(orig(dpkts) > 1 and orig(dur) > 0 and dpkts > 1, orig(dinpkt) * safe_div(dur, dpkts - 1, 0) / safe_div(orig(dur), orig(dpkts) - 1, 1), where(dpkts > 1, dinpkt_olcek * safe_div(dur, dpkts - 1, 0), orig(dinpkt)))"
+        rtol: 0.01
+    # K2 onarımı (eski k2_repair.repair_raw ile aynı sıra). Sıra önemlidir: her adım öncekilerin sonucunu görür.
+    derived:
+      # (a) göreli bütçe + sıfır kuralı (orig = 0 -> tavan 0). Tamsayılarda tavan aşağı yuvarlanır.
+      - foreach: {c: [dur, sjit, ackdat]}
+        target: "{c}"
+        expr: "max(min({c}, {beta} * orig({c})), orig({c}))"
+      - foreach: {c: [spkts, sbytes]}
+        target: "{c}"
+        expr: "max(min({c}, floor({beta} * orig({c}) + 1.0e-9)), orig({c}))"
+      # (b) TCP kuralı: TCP olmayan akışta ackdat sabit
+      - target: ackdat
+        expr: "where(proto == 'tcp', ackdat, orig(ackdat))"
+      # (c) paket boyutu 24 <= sbytes/spkts <= 1504, yalnız artırarak; bayt bütçesi eklenebilecek paket sayısını sınırlar
+      - target: spkts
+        expr: "max(min(spkts, floor(floor({beta} * orig(sbytes) + 1.0e-9) / 24)), orig(spkts))"
+      - target: sbytes
+        expr: "max(sbytes, ceil(24 * spkts))"
+      - target: spkts
+        expr: "max(spkts, min(ceil(sbytes / 1504), max(floor({beta} * orig(spkts) + 1.0e-9), orig(spkts))))"
+      - target: sbytes
+        expr: "min(sbytes, floor(1504 * spkts))"
+      - target: sbytes
+        expr: "max(sbytes, ceil(24 * spkts))"
+      # (d) kesin kurallar (formülle)
+      - target: smean
+        expr: "where(spkts > 0, round_half_up(safe_div(sbytes, spkts, 1)), 0)"
+      - target: rate
+        expr: "where(dur > 0, safe_div(spkts + dpkts - 1, dur, 0), orig(rate))"
+      - target: tcprtt
+        expr: "synack + ackdat"
+      # (e) zayıf kurallar ORAN KORUYARAK (satırın gerçek veriden gelen sapması korunur); orijinalde oran tanımsızsa
+      #     train ölçeğiyle formül; yeni satırda da tanımsızsa eski değer (karar 2026-11-07, seçenek a)
+      - target: sload
+        expr: >-
+          where(orig(dur) > 0 and orig(sbytes) > 0 and dur > 0,
+                orig(sload) * safe_div(sbytes, dur, 0) / safe_div(orig(sbytes), orig(dur), 1),
+                where(dur > 0, sload_olcek * safe_div(sbytes, dur, 0), orig(sload)))
+      - target: dload
+        expr: >-
+          where(orig(dur) > 0 and orig(dbytes) > 0 and dur > 0,
+                orig(dload) * safe_div(dbytes, dur, 0) / safe_div(orig(dbytes), orig(dur), 1),
+                where(dur > 0, dload_olcek * safe_div(dbytes, dur, 0), orig(dload)))
+      - target: sinpkt
+        expr: >-
+          where(orig(spkts) > 1 and orig(dur) > 0 and spkts > 1,
+                orig(sinpkt) * safe_div(dur, spkts - 1, 0) / safe_div(orig(dur), orig(spkts) - 1, 1),
+                where(spkts > 1, sinpkt_olcek * safe_div(dur, spkts - 1, 0), orig(sinpkt)))
+      - target: dinpkt
+        expr: >-
+          where(orig(dpkts) > 1 and orig(dur) > 0 and dpkts > 1,
+                orig(dinpkt) * safe_div(dur, dpkts - 1, 0) / safe_div(orig(dur), orig(dpkts) - 1, 1),
+                where(dpkts > 1, dinpkt_olcek * safe_div(dur, dpkts - 1, 0), orig(dinpkt)))
+
+  # 2×2 keşifsel ayrıştırma hücresi (karar, 2026-11-30; docs/analiz_plani.md değişiklik kaydı):
+  # TabularBench türü kurallar (K_generic) + K2'nin göreli bütçesi; K2'nin NIDS'e özgü kuralları (paket_alt, sıfır, TCP, yan etki)
+  # EKLENMEZ. Onarım: önce bütçe tavanı (K2 (a) adımıyla aynı), sonra K_generic'in eşitlik onarımı.
+  K_generic_butce:
+    extends: K_generic
+    description: K_generic + göreli bütçe β (2×2 ayrıştırma; K2 kuralları yok)
+    add_relations:
+      - foreach: {c: [dur, spkts, sbytes, sjit, ackdat]}
+        name: "butce_{c}"
+        expr: "orig({c}) == 0 or {c} <= {beta} * orig({c})"
+        atol: 1.0e-9
+    derived:
+      - foreach: {c: [dur, sjit, ackdat]}
+        target: "{c}"
+        expr: "max(min({c}, {beta} * orig({c})), orig({c}))"
+      - foreach: {c: [spkts, sbytes]}
+        target: "{c}"
+        expr: "max(min({c}, floor({beta} * orig({c}) + 1.0e-9)), orig({c}))"
+      - target: smean
+        expr: "where(spkts > 0, round_half_up(safe_div(sbytes, spkts, 1)), 0)"
+      - target: rate
+        expr: "where(dur > 0, safe_div(spkts + dpkts - 1, dur, 0), orig(rate))"
+      - target: tcprtt
+        expr: "synack + ackdat"
+
+  # 2×2 keşifsel ayrıştırma hücresi (karar, 2026-11-30): K2'nin AYNEN kopyası, yalnız
+  # {beta} yerine {beta_sinirsiz}. Böylece dört hücre tek koşuda, aynı saldırı çıktı kümesiyle puanlanır.
+  K2_butcesiz:
+    extends: K_generic
+    description: K2'nin bütçesiz kopyası (β = beta_sinirsiz; 2×2 ayrıştırma)
+    mutable: [dur, spkts, sbytes, sjit, ackdat, tcprtt, smean, sload, rate, sinpkt, dload, dinpkt]   # T + R + Y
+    perturb: [dur, spkts, sbytes, sjit, ackdat]                                                       # T
+    increase_only: [dur, spkts, sbytes, sjit, ackdat, tcprtt]
+    add_relations:
+      - name: paket_alt                # v1.1: 24 = train minimumu
+        expr: "spkts == 0 or sbytes >= 24 * spkts"
+      - foreach: {c: [dur, spkts, sbytes, sjit, ackdat]}
+        name: "butce_{c}"
+        expr: "orig({c}) == 0 or {c} <= {beta_sinirsiz} * orig({c})"
+        atol: 1.0e-9
+      - foreach: {c: [dur, spkts, sbytes, sjit, ackdat]}
+        name: "sifir_{c}"
+        expr: "orig({c}) != 0 or {c} == 0"
+      - name: tcp_disi_sabit           # RFC 9293: TCP olmayan akışta el sıkışma süreleri tanımsız
+        expr: "proto == 'tcp' or (ackdat == orig(ackdat) and tcprtt == orig(tcprtt))"
+        atol: 1.0e-9
+      # Türetilmiş (R) ve yan etki (Y) sütunları: onarımın oran koruyan formülüne EŞİT olmalı (karar,
+      # 2026-11-30; hata düzeltmesi: denetleyici bu sütunları yalnız train sınırıyla sınıyordu). Bağlı temel sütunlar
+      # değişmediyse orijinal değer de kabul edilir (temiz veride dur = 0 iken sinpkt > 0 olan 3 satır: formül orada özdeşlik değil).
+      - name: sload_oran
+        expr: "(sload == orig(sload) and sbytes == orig(sbytes) and dur == orig(dur)) or sload == where(orig(dur) > 0 and orig(sbytes) > 0 and dur > 0, orig(sload) * safe_div(sbytes, dur, 0) / safe_div(orig(sbytes), orig(dur), 1), where(dur > 0, sload_olcek * safe_div(sbytes, dur, 0), orig(sload)))"
+        rtol: 0.01
+      - name: dload_oran
+        expr: "(dload == orig(dload) and dbytes == orig(dbytes) and dur == orig(dur)) or dload == where(orig(dur) > 0 and orig(dbytes) > 0 and dur > 0, orig(dload) * safe_div(dbytes, dur, 0) / safe_div(orig(dbytes), orig(dur), 1), where(dur > 0, dload_olcek * safe_div(dbytes, dur, 0), orig(dload)))"
+        rtol: 0.01
+      - name: sinpkt_oran
+        expr: "(sinpkt == orig(sinpkt) and dur == orig(dur) and spkts == orig(spkts)) or sinpkt == where(orig(spkts) > 1 and orig(dur) > 0 and spkts > 1, orig(sinpkt) * safe_div(dur, spkts - 1, 0) / safe_div(orig(dur), orig(spkts) - 1, 1), where(spkts > 1, sinpkt_olcek * safe_div(dur, spkts - 1, 0), orig(sinpkt)))"
+        rtol: 0.01
+      - name: dinpkt_oran
+        expr: "(dinpkt == orig(dinpkt) and dur == orig(dur) and dpkts == orig(dpkts)) or dinpkt == where(orig(dpkts) > 1 and orig(dur) > 0 and dpkts > 1, orig(dinpkt) * safe_div(dur, dpkts - 1, 0) / safe_div(orig(dur), orig(dpkts) - 1, 1), where(dpkts > 1, dinpkt_olcek * safe_div(dur, dpkts - 1, 0), orig(dinpkt)))"
+        rtol: 0.01
+    # K2 onarımı (eski k2_repair.repair_raw ile aynı sıra). Sıra önemlidir: her adım öncekilerin sonucunu görür.
+    derived:
+      # (a) göreli bütçe + sıfır kuralı (orig = 0 -> tavan 0). Tamsayılarda tavan aşağı yuvarlanır.
+      - foreach: {c: [dur, sjit, ackdat]}
+        target: "{c}"
+        expr: "max(min({c}, {beta_sinirsiz} * orig({c})), orig({c}))"
+      - foreach: {c: [spkts, sbytes]}
+        target: "{c}"
+        expr: "max(min({c}, floor({beta_sinirsiz} * orig({c}) + 1.0e-9)), orig({c}))"
+      # (b) TCP kuralı: TCP olmayan akışta ackdat sabit
+      - target: ackdat
+        expr: "where(proto == 'tcp', ackdat, orig(ackdat))"
+      # (c) paket boyutu 24 <= sbytes/spkts <= 1504, yalnız artırarak; bayt bütçesi eklenebilecek paket sayısını sınırlar
+      - target: spkts
+        expr: "max(min(spkts, floor(floor({beta_sinirsiz} * orig(sbytes) + 1.0e-9) / 24)), orig(spkts))"
+      - target: sbytes
+        expr: "max(sbytes, ceil(24 * spkts))"
+      - target: spkts
+        expr: "max(spkts, min(ceil(sbytes / 1504), max(floor({beta_sinirsiz} * orig(spkts) + 1.0e-9), orig(spkts))))"
+      - target: sbytes
+        expr: "min(sbytes, floor(1504 * spkts))"
+      - target: sbytes
+        expr: "max(sbytes, ceil(24 * spkts))"
+      # (d) kesin kurallar (formülle)
+      - target: smean
+        expr: "where(spkts > 0, round_half_up(safe_div(sbytes, spkts, 1)), 0)"
+      - target: rate
+        expr: "where(dur > 0, safe_div(spkts + dpkts - 1, dur, 0), orig(rate))"
+      - target: tcprtt
+        expr: "synack + ackdat"
+      # (e) zayıf kurallar ORAN KORUYARAK (satırın gerçek veriden gelen sapması korunur); orijinalde oran tanımsızsa
+      #     train ölçeğiyle formül; yeni satırda da tanımsızsa eski değer (karar 2026-11-07, seçenek a)
+      - target: sload
+        expr: >-
+          where(orig(dur) > 0 and orig(sbytes) > 0 and dur > 0,
+                orig(sload) * safe_div(sbytes, dur, 0) / safe_div(orig(sbytes), orig(dur), 1),
+                where(dur > 0, sload_olcek * safe_div(sbytes, dur, 0), orig(sload)))
+      - target: dload
+        expr: >-
+          where(orig(dur) > 0 and orig(dbytes) > 0 and dur > 0,
+                orig(dload) * safe_div(dbytes, dur, 0) / safe_div(orig(dbytes), orig(dur), 1),
+                where(dur > 0, dload_olcek * safe_div(dbytes, dur, 0), orig(dload)))
+      - target: sinpkt
+        expr: >-
+          where(orig(spkts) > 1 and orig(dur) > 0 and spkts > 1,
+                orig(sinpkt) * safe_div(dur, spkts - 1, 0) / safe_div(orig(dur), orig(spkts) - 1, 1),
+                where(spkts > 1, sinpkt_olcek * safe_div(dur, spkts - 1, 0), orig(sinpkt)))
+      - target: dinpkt
+        expr: >-
+          where(orig(dpkts) > 1 and orig(dur) > 0 and dpkts > 1,
+                orig(dinpkt) * safe_div(dur, dpkts - 1, 0) / safe_div(orig(dur), orig(dpkts) - 1, 1),
+                where(dpkts > 1, dinpkt_olcek * safe_div(dur, dpkts - 1, 0), orig(dinpkt)))

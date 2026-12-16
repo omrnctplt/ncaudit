@@ -1,0 +1,31 @@
+# Sürekli entegrasyon: her push ve pull request'te bütün test takımı (bağımsızlık testleri dahil) çalışır.
+# Ham veri depoda olmadığı için veriye ihtiyaç duyan testler kendiliğinden atlanır (pytest "skipped" olarak gösterir).
+name: testler
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - name: Bağımlılıklar (sabitlenmiş sürümler, torch CPU)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-lock.txt --extra-index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e . --no-deps
+      - name: Bağımsızlık testleri
+        run: python -m pytest tests/test_bagimsizlik.py -q
+      - name: Bütün testler
+        run: python -m pytest -q -rs

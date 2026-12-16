@@ -1,0 +1,95 @@
+{
+  "surumler": {
+    "python": "3.8.20",
+    "torch": "1.12.1+cpu",
+    "numpy": "1.23.5",
+    "pandas": "1.5.3",
+    "sklearn": "1.3.2",
+    "pymoo": "0.5.0",
+    "tabularbench_commit": "bfb75415a6a31a41ddfeef34478eea1da227d19c 2026-04-25 fixed path",
+    "tabularbench_yolu": "C:\\Users\\PC\\Desktop\\nids-constraint-audit\\.venv-tabularbench\\src\\tabularbench\\tabularbench"
+  },
+  "veri": {
+    "satir": 198128,
+    "girdi_sutun": 757,
+    "metadata_satir": 758,
+    "window_timestamp_girdide": true,
+    "window_timestamp_metadata": [
+      {
+        "feature": "window_timestamp",
+        "type": "int",
+        "mutable": false,
+        "min": 1312962390.0,
+        "max": 1313593920.0,
+        "dyn_min": false,
+        "dyn_max": false
+      }
+    ],
+    "etiket_dagilimi": {
+      "0": 194259,
+      "1": 3869
+    },
+    "metadata_sutunlari": [
+      "feature",
+      "type",
+      "mutable",
+      "min",
+      "max",
+      "dyn_min",
+      "dyn_max"
+    ]
+  },
+  "bolme": {
+    "train": {
+      "n": 114436,
+      "botnet": 2770,
+      "botnet_%": 2.421
+    },
+    "val": {
+      "n": 28610,
+      "botnet": 692,
+      "botnet_%": 2.419
+    },
+    "test": {
+      "n": 55082,
+      "botnet": 407,
+      "botnet_%": 0.739
+    }
+  },
+  "kisitlar": {
+    "iliski_kisiti": 360,
+    "degistirilebilir": 432,
+    "degistirilemez": 325,
+    "min_icinde_dynamic": 0,
+    "max_icinde_dynamic": 0,
+    "tip_dagilimi": {
+      "int": 668,
+      "real": 89
+    },
+    "metadata_dyn_min_True": 432
+  },
+  "temiz_test_kisit_saglama_orani": {
+    "iliski": 0.99991,
+    "sinir": 1.0,
+    "tip": 1.0,
+    "hepsi": 0.99991
+  },
+  "dyn_min_deneyi": {
+    "ornek": 200,
+    "azaltilan_sutun_ornekleri": [
+      "bytes_out_sum_d_1",
+      "bytes_out_sum_d_123",
+      "bytes_out_sum_d_161",
+      "bytes_out_sum_d_22",
+      "bytes_out_sum_d_3",
+      "bytes_out_sum_d_443",
+      "bytes_out_sum_d_80",
+      "bytes_out_sum_d_OTHER",
+      "bytes_out_sum_s_10",
+      "bytes_out_sum_s_110"
+    ],
+    "sinir_denetiminden_gecen_%": 100.0,
+    "degistirilebilirlik_denetiminden_gecen_%": 100.0,
+    "yorum": "sinir_denetiminden_gecen_% yüksekse 'sadece artırılabilir' kuralı denetleyicide uygulanmıyor."
+  }
+}

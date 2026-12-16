@@ -1,0 +1,13 @@
+# Karar (2026-11-29). Analiz planı: docs/analiz_plani.md (donduruldu).
+# Mod/λ: yalnız train saldırı örnekleriyle seçildi (results/ip3/).
+name: ip5_doyum_ctu_taban
+dataset: configs/datasets/ctu13_neris.yaml
+split_seeds: [1]
+models: [mlp]
+model_seed: 42
+attack: {eps: 0.15, steps: 50, restarts: 5, max_samples: null}
+levels:
+  K1:                 {mode: duz}
+  K_generic:          {mode: turevli, penalty: 0.1}   # results/ip3/ceza_secimi_ctu13_neris.json
+  K_generic_onarimli: {mode: turevli, penalty: 0.0}   # results/ip3/K_generic_onarimli/ceza_secimi_ctu13_neris.json
+  K2:                 {mode: turevli}

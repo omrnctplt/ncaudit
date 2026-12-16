@@ -1,0 +1,12 @@
+is_paketi,baslangic,bitis,durum
+"İP0  Kurulum, veri kaydı, M1 (42/49), M2 (TabularBench)",2026-11-27,2026-11-28,Bitti
+İP1  YAML kısıt motoru + iki veri seti (M3),2026-11-28,2026-11-28,Bitti
+"İP2  Modeller: MLP, 1D-CNN, XGBoost",2026-11-28,2026-11-28,Bitti
+İP4  Kabul testi (pilot değerleri),2026-11-28,2026-11-28,Bitti
+—    Taşınabilirlik sınaması (NF-UNSW-NB15-v2),2026-11-28,2026-11-28,Bitti
+"İP3  Saldırılar: PGD, cezalı PGD, aktarım (+ düzeltme)",2026-11-28,2026-11-29,Bitti
+İP5  Deneyler (2 veri seti × seviye × 3 model × 10 tohum),2026-11-28,2026-12-01,Bitti
+"İP6  İstatistik, ön kayıtlı analiz, rapor, grafikler",2026-11-28,2026-12-01,Bitti
+"İP7  Denetimler, düzeltmeler, README",2026-11-29,2026-12-01,Bitti
+İP8  Revize öneri metni + sapma tablosu + Gantt,2026-12-01,2026-12-03,Sürüyor
+İP9  Bitirme raporu ve sunum,2026-12-04,2026-12-21,Planlı

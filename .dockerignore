@@ -1,0 +1,9 @@
+# Docker imajına girmeyenler: ham veri, sonuçlar, sanal ortamlar, eski kod, git geçmişi
+.git
+.venv
+.venv-*
+data
+results
+**/__pycache__
+**/*.egg-info
+*.pdf

@@ -1,0 +1,67 @@
+{
+  "kurulum_s": 0.2,
+  "iliski": 1190,
+  "onarim_adimi": 618,
+  "perturb": 108,
+  "mutable": 432,
+  "temiz_train": {
+    "gecerli_%": 99.9397,
+    "satir": 114436,
+    "denetim_s": 4.9,
+    "ihlal": {
+      "tip_ihlali": 9,
+      "iliski_herhangi": 60,
+      "iliski:paket_boyu_s_80": 2,
+      "iliski:paket_boyu_d_80": 15,
+      "iliski:paket_boyu_d_443": 24,
+      "iliski:bayt_paket_s_OTHER": 1,
+      "iliski:paket_boyu_s_OTHER": 9,
+      "iliski:paket_boyu_d_OTHER": 29,
+      "gecersiz_satir": 69
+    }
+  },
+  "temiz_test_botnet": {
+    "gecerli_%": 100.0,
+    "satir": 407,
+    "denetim_s": 0.1,
+    "ihlal": {}
+  },
+  "onarim_eps=0.001": {
+    "onarim_s": 0.1,
+    "K2_gecerli_%": 100.0,
+    "K_generic_gecerli_%": 100.0,
+    "K2_gecerli_ama_K_generic_gecersiz": 0,
+    "kirpilan_%": 0.0,
+    "degisen_satir_%": 99.51,
+    "K2_ihlal": {}
+  },
+  "onarim_eps=0.01": {
+    "onarim_s": 0.1,
+    "K2_gecerli_%": 100.0,
+    "K_generic_gecerli_%": 100.0,
+    "K2_gecerli_ama_K_generic_gecersiz": 0,
+    "kirpilan_%": 0.0,
+    "degisen_satir_%": 99.51,
+    "K2_ihlal": {}
+  },
+  "onarim_eps=0.15": {
+    "onarim_s": 0.1,
+    "K2_gecerli_%": 100.0,
+    "K_generic_gecerli_%": 100.0,
+    "K2_gecerli_ama_K_generic_gecersiz": 0,
+    "kirpilan_%": 0.0,
+    "degisen_satir_%": 100.0,
+    "K2_ihlal": {}
+  },
+  "onarim_eps=0.5": {
+    "onarim_s": 0.2,
+    "K2_gecerli_%": 100.0,
+    "K_generic_gecerli_%": 100.0,
+    "K2_gecerli_ama_K_generic_gecersiz": 0,
+    "kirpilan_%": 0.0,
+    "degisen_satir_%": 100.0,
+    "K2_ihlal": {}
+  },
+  "numpy_torch_en_buyuk_fark": 0.0,
+  "torch_gradyan_sonlu": true
+}

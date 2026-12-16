@@ -1,0 +1,52 @@
+ham_no,ham_ad,ham_tip,resmi_ad,durum,deger_ayni_%_train,deger_ayni_bos=0_%_train,hamda_bos_%_train,deger_ayni_%_test,deger_ayni_bos=0_%_test,hamda_bos_%_test
+1,srcip,nominal,,resmîde yok (çıkarıldı),,,,,,
+2,sport,integer,,resmîde yok (çıkarıldı),,,,,,
+3,dstip,nominal,,resmîde yok (çıkarıldı),,,,,,
+4,dsport,integer,,resmîde yok (çıkarıldı),,,,,,
+5,proto,nominal,proto,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+6,state,nominal,state,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+7,dur,Float,dur,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+8,sbytes,Integer,sbytes,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+9,dbytes,Integer,dbytes,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+10,sttl,Integer,sttl,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+11,dttl,Integer,dttl,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+12,sloss,Integer,sloss,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+13,dloss,Integer,dloss,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+14,service,nominal,service,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+15,Sload,Float,sload,yalnız büyük/küçük harf,100.0,100.0,0.0,100.0,100.0,0.0
+16,Dload,Float,dload,yalnız büyük/küçük harf,100.0,100.0,0.0,100.0,100.0,0.0
+17,Spkts,integer,spkts,yalnız büyük/küçük harf,100.0,100.0,0.0,100.0,100.0,0.0
+18,Dpkts,integer,dpkts,yalnız büyük/küçük harf,100.0,100.0,0.0,100.0,100.0,0.0
+19,swin,integer,swin,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+20,dwin,integer,dwin,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+21,stcpb,integer,stcpb,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+22,dtcpb,integer,dtcpb,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+23,smeansz,integer,smean,yeniden adlandırıldı,100.0,100.0,0.0,100.0,100.0,0.0
+24,dmeansz,integer,dmean,yeniden adlandırıldı,100.0,100.0,0.0,100.0,100.0,0.0
+25,trans_depth,integer,trans_depth,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+26,res_bdy_len,integer,response_body_len,yeniden adlandırıldı,100.0,100.0,0.0,100.0,100.0,0.0
+27,Sjit,Float,sjit,yalnız büyük/küçük harf,100.0,100.0,0.0,100.0,100.0,0.0
+28,Djit,Float,djit,yalnız büyük/küçük harf,100.0,100.0,0.0,100.0,100.0,0.0
+29,Stime,Timestamp,,resmîde yok (çıkarıldı),,,,,,
+30,Ltime,Timestamp,,resmîde yok (çıkarıldı),,,,,,
+31,Sintpkt,Float,sinpkt,yeniden adlandırıldı,100.0,100.0,0.0,100.0,100.0,0.0
+32,Dintpkt,Float,dinpkt,yeniden adlandırıldı,100.0,100.0,0.0,100.0,100.0,0.0
+33,tcprtt,Float,tcprtt,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+34,synack,Float,synack,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+35,ackdat,Float,ackdat,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+36,is_sm_ips_ports,Binary,is_sm_ips_ports,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+37,ct_state_ttl,Integer,ct_state_ttl,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+38,ct_flw_http_mthd,Integer,ct_flw_http_mthd,aynı,22.707,100.0,77.293,64.314,100.0,35.686
+39,is_ftp_login,Binary,is_ftp_login,aynı,1.569,100.0,98.431,53.712,100.0,46.288
+40,ct_ftp_cmd,integer,ct_ftp_cmd,aynı,1.569,100.0,98.431,53.712,100.0,46.288
+41,ct_srv_src,integer,ct_srv_src,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+42,ct_srv_dst,integer,ct_srv_dst,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+43,ct_dst_ltm,integer,ct_dst_ltm,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+44,ct_src_ltm,integer,ct_src_ltm,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+45,ct_src_dport_ltm,integer,ct_src_dport_ltm,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+46,ct_dst_sport_ltm,integer,ct_dst_sport_ltm,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+47,ct_dst_src_ltm,integer,ct_dst_src_ltm,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+48,attack_cat,nominal,attack_cat,aynı,100.0,100.0,0.0,100.0,100.0,0.0
+49,Label,binary,label,yalnız büyük/küçük harf,100.0,100.0,0.0,100.0,100.0,0.0
+,,,id,hamda yok (eklendi),,,,,,
+,,,rate,hamda yok (eklendi),,,,,,

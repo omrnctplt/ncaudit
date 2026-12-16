@@ -1,0 +1,68 @@
+# Veri (büyük ve lisanslı; git dışı). Klasör yapısı .gitkeep ile korunur.
+data/*
+!data/raw/
+!data/processed/
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Sanal ortamlar (ana ortam + M2'deki ayrı TabularBench ortamı)
+.venv/
+.venv-*/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Büyük model dosyaları
+*.pt
+*.pth
+*.ckpt
+*.joblib
+*.pkl
+*.npy
+*.npz
+*.ubj
+*.onnx
+/models/
+results/**/models/
+
+# results/ altındaki büyük ara dosyalar (özet CSV ve PNG'ler commitlenir)
+results/**/cache/
+results/**/raw/
+results/**/*.parquet
+results/**/ornek_*.csv
+
+# Editör / işletim sistemi
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+~$*
+node_modules/
+
+# belge_pdf.py ara çıktısı
+docs/*.html
+
+# Bitirme raporu ve Ek B GitHub'a konmaz (Ömer kararı, 2026-12-13); yerelde docs/ altında durur
+docs/graduation_report.md
+docs/graduation_report.pdf
+docs/report_appendix_b.md
+docs/report_appendix_b.pdf
+
+# Yerel çalışma ve asistan dosyaları (depoya girmez)
+CLAUDE.md
+.claude/
+NOTLAR.md
+TERIMLER.md
+legacy/
+docs/HANDOFF.md

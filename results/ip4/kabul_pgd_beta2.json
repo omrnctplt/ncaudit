@@ -1,0 +1,134 @@
+[
+  {
+    "seed": 42,
+    "beta": 2.0,
+    "seviye": "K0",
+    "mod": "duz",
+    "n_yakalanan": 17795,
+    "kacis_%": 99.747,
+    "gecerli_kacis_%": 99.747,
+    "gecerli_%_yakalananlarda": 100.0,
+    "kirpilan_%": 0.0,
+    "sure_s": 164.4,
+    "ihlaller": {}
+  },
+  {
+    "seed": 42,
+    "beta": 2.0,
+    "seviye": "K1_butce",
+    "mod": "duz",
+    "n_yakalanan": 17795,
+    "kacis_%": 21.956,
+    "gecerli_kacis_%": 21.956,
+    "gecerli_%_yakalananlarda": 99.989,
+    "kirpilan_%": 0.0,
+    "sure_s": 30.2,
+    "ihlaller": {
+      "sinir_disi": 2
+    }
+  },
+  {
+    "seed": 42,
+    "beta": 2.0,
+    "seviye": "K2",
+    "mod": "turevli",
+    "n_yakalanan": 17795,
+    "kacis_%": 5.698,
+    "gecerli_kacis_%": 5.502,
+    "gecerli_%_yakalananlarda": 99.477,
+    "kirpilan_%": 0.511,
+    "sure_s": 97.1,
+    "ihlaller": {
+      "sinir_disi": 2,
+      "iliski:rate_tanimi": 87
+    }
+  },
+  {
+    "seed": 43,
+    "beta": 2.0,
+    "seviye": "K0",
+    "mod": "duz",
+    "n_yakalanan": 18008,
+    "kacis_%": 90.282,
+    "gecerli_kacis_%": 90.282,
+    "gecerli_%_yakalananlarda": 100.0,
+    "kirpilan_%": 0.0,
+    "sure_s": 173.5,
+    "ihlaller": {}
+  },
+  {
+    "seed": 43,
+    "beta": 2.0,
+    "seviye": "K1_butce",
+    "mod": "duz",
+    "n_yakalanan": 18008,
+    "kacis_%": 21.946,
+    "gecerli_kacis_%": 21.94,
+    "gecerli_%_yakalananlarda": 99.989,
+    "kirpilan_%": 0.0,
+    "sure_s": 30.1,
+    "ihlaller": {
+      "sinir_disi": 2
+    }
+  },
+  {
+    "seed": 43,
+    "beta": 2.0,
+    "seviye": "K2",
+    "mod": "turevli",
+    "n_yakalanan": 18008,
+    "kacis_%": 4.337,
+    "gecerli_kacis_%": 4.165,
+    "gecerli_%_yakalananlarda": 99.545,
+    "kirpilan_%": 0.444,
+    "sure_s": 143.8,
+    "ihlaller": {
+      "sinir_disi": 2,
+      "iliski:rate_tanimi": 78
+    }
+  },
+  {
+    "seed": 44,
+    "beta": 2.0,
+    "seviye": "K0",
+    "mod": "duz",
+    "n_yakalanan": 17333,
+    "kacis_%": 99.937,
+    "gecerli_kacis_%": 99.937,
+    "gecerli_%_yakalananlarda": 100.0,
+    "kirpilan_%": 0.0,
+    "sure_s": 281.4,
+    "ihlaller": {}
+  },
+  {
+    "seed": 44,
+    "beta": 2.0,
+    "seviye": "K1_butce",
+    "mod": "duz",
+    "n_yakalanan": 17333,
+    "kacis_%": 20.308,
+    "gecerli_kacis_%": 20.302,
+    "gecerli_%_yakalananlarda": 99.988,
+    "kirpilan_%": 0.0,
+    "sure_s": 47.1,
+    "ihlaller": {
+      "sinir_disi": 2
+    }
+  },
+  {
+    "seed": 44,
+    "beta": 2.0,
+    "seviye": "K2",
+    "mod": "turevli",
+    "n_yakalanan": 17333,
+    "kacis_%": 4.154,
+    "gecerli_kacis_%": 4.114,
+    "gecerli_%_yakalananlarda": 99.827,
+    "kirpilan_%": 0.162,
+    "sure_s": 151.3,
+    "ihlaller": {
+      "sinir_disi": 2,
+      "iliski:rate_tanimi": 20
+    }
+  }
+]

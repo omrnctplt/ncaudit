@@ -1,0 +1,42 @@
+{
+  "unsw_nb15/mlp/K1": {
+    "ornek": 400,
+    "sure_s": 1.5,
+    "ornek_basina_ms": 3.76
+  },
+  "unsw_nb15/mlp/K2": {
+    "ornek": 400,
+    "sure_s": 9.0,
+    "ornek_basina_ms": 22.39
+  },
+  "unsw_nb15/cnn/K1": {
+    "ornek": 400,
+    "sure_s": 12.2,
+    "ornek_basina_ms": 30.47
+  },
+  "unsw_nb15/cnn/K2": {
+    "ornek": 400,
+    "sure_s": 20.6,
+    "ornek_basina_ms": 51.53
+  },
+  "ctu13_neris/mlp/K1": {
+    "ornek": 400,
+    "sure_s": 0.2,
+    "ornek_basina_ms": 0.48
+  },
+  "ctu13_neris/mlp/K2": {
+    "ornek": 400,
+    "sure_s": 114.2,
+    "ornek_basina_ms": 285.38
+  },
+  "ctu13_neris/cnn/K1": {
+    "ornek": 400,
+    "sure_s": 1.0,
+    "ornek_basina_ms": 2.52
+  },
+  "ctu13_neris/cnn/K2": {
+    "ornek": 400,
+    "sure_s": 181.9,
+    "ornek_basina_ms": 454.68
+  }
+}

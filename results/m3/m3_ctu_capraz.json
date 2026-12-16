@@ -1,0 +1,214 @@
+{
+  "veri": {
+    "birlesik_satir": 198128,
+    "kalan_satir": 198128,
+    "saldiri_%": 1.95,
+    "train_satir": 114436,
+    "train_saldiri_%": 2.42,
+    "val_satir": 28610,
+    "val_saldiri_%": 2.42,
+    "test_satir": 55082,
+    "test_saldiri_%": 0.74,
+    "bolme": {
+      "method": "by_index",
+      "train_end": 143046,
+      "val_size": 0.2,
+      "seed": 1319
+    }
+  },
+  "girdi_ozellik": 756,
+  "denetlenen_sutun": 757,
+  "iliski_kisiti_sayisi": {
+    "K0": 0,
+    "K1": 0,
+    "K_generic": 360,
+    "K_generic_kod": 360,
+    "K2": 1190
+  },
+  "degistirilebilir": {
+    "K0": 757,
+    "K1": 432,
+    "K_generic": 432,
+    "K_generic_kod": 432,
+    "K2": 432
+  },
+  "yalnizca_artirilabilir": {
+    "K0": 0,
+    "K1": 432,
+    "K_generic": 432,
+    "K_generic_kod": 0,
+    "K2": 432
+  },
+  "temiz_test_ihlalleri": {
+    "K0": {
+      "izinsiz_degisim": 0,
+      "azalma": 0,
+      "sinir_disi": 0,
+      "iliski_herhangi": 0,
+      "gecersiz_satir": 0,
+      "satir": 55082
+    },
+    "K1": {
+      "izinsiz_degisim": 0,
+      "azalma": 0,
+      "sinir_disi": 0,
+      "iliski_herhangi": 0,
+      "gecersiz_satir": 0,
+      "satir": 55082
+    },
+    "K_generic": {
+      "izinsiz_degisim": 0,
+      "azalma": 0,
+      "sinir_disi": 0,
+      "tip_ihlali": 0,
+      "iliski_herhangi": 5,
+      "gecersiz_satir": 5,
+      "satir": 55082
+    },
+    "K_generic_kod": {
+      "izinsiz_degisim": 0,
+      "azalma": 0,
+      "sinir_disi": 0,
+      "tip_ihlali": 0,
+      "iliski_herhangi": 5,
+      "gecersiz_satir": 5,
+      "satir": 55082
+    },
+    "K2": {
+      "izinsiz_degisim": 0,
+      "azalma": 0,
+      "sinir_disi": 0,
+      "tip_ihlali": 0,
+      "iliski_herhangi": 6,
+      "gecersiz_satir": 6,
+      "satir": 55082
+    }
+  },
+  "K_generic_kod_vs_TabularBench": {
+    "iliski": {
+      "ayni_satir": 2405,
+      "farkli_satir": 0,
+      "farkli_turler": {}
+    },
+    "sinir": {
+      "ayni_satir": 2405,
+      "farkli_satir": 0,
+      "farkli_turler": {}
+    },
+    "tip": {
+      "ayni_satir": 2405,
+      "farkli_satir": 0,
+      "farkli_turler": {}
+    },
+    "degistirilemez": {
+      "ayni_satir": 2405,
+      "farkli_satir": 0,
+      "farkli_turler": {}
+    },
+    "toplam_gecerlilik": {
+      "ayni_satir": 2405,
+      "farkli_satir": 0,
+      "farkli_turler": {}
+    }
+  },
+  "TabularBench_bilesen_dagilimi": {
+    "iliski": {
+      "True": 592,
+      "False": 1813
+    },
+    "sinir": {
+      "True": 1400,
+      "False": 1005
+    },
+    "tip": {
+      "True": 2005,
+      "False": 400
+    },
+    "degistirilemez": {
+      "True": 2205,
+      "False": 200
+    },
+    "gecerli": {
+      "True": 287,
+      "False": 2118
+    }
+  },
+  "ihlal_edilen_iliski_sayisi": {
+    "toplam_iliski": 360,
+    "en_az_bir_kez_ihlal_edilen": 355
+  },
+  "K_generic_vs_K_generic_kod": {
+    "farkli_satir": 65,
+    "farkli_turler": {
+      "azalt": 65
+    },
+    "farkin_tamami_azalmadan": true
+  },
+  "tur_bazinda_gecerli_orani": {
+    "temiz": {
+      "TabularBench": 1.0,
+      "K_generic_kod": 1.0,
+      "K_generic": 1.0
+    },
+    "artir": {
+      "TabularBench": 0.0,
+      "K_generic_kod": 0.0,
+      "K_generic": 0.0
+    },
+    "azalt": {
+      "TabularBench": 0.435,
+      "K_generic_kod": 0.435,
+      "K_generic": 0.11
+    },
+    "kesirli": {
+      "TabularBench": 0.0,
+      "K_generic_kod": 0.0,
+      "K_generic": 0.0
+    },
+    "degistirilemez": {
+      "TabularBench": 0.0,
+      "K_generic_kod": 0.0,
+      "K_generic": 0.0
+    },
+    "sinir": {
+      "TabularBench": 0.0,
+      "K_generic_kod": 0.0,
+      "K_generic": 0.0
+    },
+    "iliski": {
+      "TabularBench": 0.0,
+      "K_generic_kod": 0.0,
+      "K_generic": 0.0
+    },
+    "paket_1500": {
+      "TabularBench": 0.0,
+      "K_generic_kod": 0.0,
+      "K_generic": 0.0
+    },
+    "paket_1501": {
+      "TabularBench": 0.0,
+      "K_generic_kod": 0.0,
+      "K_generic": 0.0
+    },
+    "alt_sinir": {
+      "TabularBench": 0.0,
+      "K_generic_kod": 0.0,
+      "K_generic": 0.0
+    },
+    "kucuk_kesir": {
+      "TabularBench": 0.0,
+      "K_generic_kod": 0.0,
+      "K_generic": 0.0
+    },
+    "pkts0_bayt": {
+      "TabularBench": 0.0,
+      "K_generic_kod": 0.0,
+      "K_generic": 0.0
+    },
+    "temiz_ihlalli": {
+      "TabularBench": 0.0,
+      "K_generic_kod": 0.0,
+      "K_generic": 0.0
+    }
+  }
+}

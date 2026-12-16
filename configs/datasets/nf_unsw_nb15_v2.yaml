@@ -1,0 +1,57 @@
+# NF-UNSW-NB15-v2 — TAŞINABİLİRLİK SINAMASI (karar, 2026-11-29).
+# Amaç: "yeni veri seti = yalnızca yeni YAML" iddiasını, motorla birlikte geliştirilmemiş bir şemada sınamak.
+# Motor (src/ncaudit/constraints/) M3'te dondurulduktan sonra bu dosya için KOD DEĞİŞTİRİLMEDİ.
+# Sonuçlar yalnız ekte "taşınabilirlik" olarak raporlanır; hipotez testlerine ve ana karşılaştırmaya girmez.
+# Kaynak: UQ NIDS (NetFlow V2), Sarhan, Layeghy, Portmann (2022), MONET 27(1).
+# DOĞRULANACAK: IN_* = kaynaktan hedefe (istemci → sunucu) yönü varsayıldı (nProbe tanımı; NetFlow_v2_Features.csv'den okunmalı).
+schema_version: 1
+
+dataset:
+  name: nf_unsw_nb15_v2
+  files: [data/raw/nf_unsw_nb15_v2/fe6cb615d161452c_MOHANAD_A4706/data/NF-UNSW-NB15-v2.csv]
+  label: Label
+  positive: 1
+  exclude: [IPV4_SRC_ADDR, IPV4_DST_ADDR, L4_SRC_PORT, L4_DST_PORT, Attack]   # adres/port tanımlayıcıları ve etiket ayrıntısı
+  categorical: []
+  deduplicate: false
+  split: {method: stratified, test_size: 0.3, val_size: 0.0, seed: 42}
+
+features:
+  defaults: {type: auto}
+
+levels:
+  K0:
+    description: Kısıtsız (yalnız train sınırları)
+    mutable: ['*']
+    bounds: data
+
+  # Saldırgan yönünde bayt, paket ve süre (UNSW K1'deki A sütunlarının karşılığı)
+  K1:
+    description: Maske + yalnızca artırılabilir + train sınırları
+    mutable: [IN_BYTES, IN_PKTS, FLOW_DURATION_MILLISECONDS, DURATION_IN]
+    increase_only: [IN_BYTES, IN_PKTS, FLOW_DURATION_MILLISECONDS, DURATION_IN]
+    bounds: data
+
+  # K1 + tip + temiz train'de %100 sağlanan kesin ilişkiler (ölçüm: scripts/tasinabilirlik_nf.py)
+  K1_iliskili:
+    extends: K1
+    description: K1 + tamsayı tipi + veride kesin sağlanan ilişkiler
+    enforce_types: true
+    relations:
+      - name: ttl_sirasi
+        expr: "MIN_TTL <= MAX_TTL"
+      - name: paket_uzunluk_sirasi
+        expr: "SHORTEST_FLOW_PKT <= LONGEST_FLOW_PKT"
+      - name: ip_uzunluk_sirasi
+        expr: "MIN_IP_PKT_LEN <= MAX_IP_PKT_LEN"
+      - name: yeniden_iletim_bayt
+        expr: "RETRANSMITTED_IN_BYTES <= IN_BYTES"
+      - name: yeniden_iletim_paket
+        expr: "RETRANSMITTED_IN_PKTS <= IN_PKTS"
+      - name: sure_ic_ice
+        expr: "DURATION_IN <= FLOW_DURATION_MILLISECONDS"
+      - name: paket_boyu_ust            # train'de en büyük IN_BYTES/IN_PKTS = 1508
+        expr: "IN_PKTS == 0 or IN_BYTES <= 1508 * IN_PKTS"
+    derived:                            # onarım: süre iç içeliği (DURATION_IN artarsa akış süresi en az onun kadar)
+      - target: FLOW_DURATION_MILLISECONDS
+        expr: "max(FLOW_DURATION_MILLISECONDS, DURATION_IN)"

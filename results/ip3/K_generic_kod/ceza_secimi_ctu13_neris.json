@@ -1,0 +1,60 @@
+{
+  "veri": "ctu13_neris",
+  "seviye": "K_generic_kod",
+  "ornek_train_yakalanan": 933,
+  "eps": 0.15,
+  "denemeler": [
+    {
+      "mod": "duz",
+      "lambda": 0.0,
+      "kacis_%": 100.0,
+      "gecerli_kacis_%": 0.0,
+      "gecerli_%": 0.0,
+      "sure_s": 0.4
+    },
+    {
+      "mod": "duz",
+      "lambda": 0.1,
+      "kacis_%": 100.0,
+      "gecerli_kacis_%": 0.0,
+      "gecerli_%": 0.0,
+      "sure_s": 1.4
+    },
+    {
+      "mod": "duz",
+      "lambda": 1.0,
+      "kacis_%": 100.0,
+      "gecerli_kacis_%": 0.0,
+      "gecerli_%": 0.0,
+      "sure_s": 0.8
+    },
+    {
+      "mod": "turevli",
+      "lambda": 0.0,
+      "kacis_%": 100.0,
+      "gecerli_kacis_%": 0.322,
+      "gecerli_%": 0.322,
+      "sure_s": 20.4
+    },
+    {
+      "mod": "turevli",
+      "lambda": 0.1,
+      "kacis_%": 100.0,
+      "gecerli_kacis_%": 1.072,
+      "gecerli_%": 1.072,
+      "sure_s": 29.0
+    },
+    {
+      "mod": "turevli",
+      "lambda": 1.0,
+      "kacis_%": 100.0,
+      "gecerli_kacis_%": 0.965,
+      "gecerli_%": 0.965,
+      "sure_s": 26.3
+    }
+  ],
+  "secilen": {
+    "mod": "turevli",
+    "lambda": 0.1
+  }
+}

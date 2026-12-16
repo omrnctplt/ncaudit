@@ -1,0 +1,9 @@
+﻿=== ip5_doyum_unsw_taban başladı: 2026-11-30T17:50:20
+=== ip5_doyum_unsw_taban bitti (çıkış 0): 2026-11-30T17:51:26
+=== ip5_doyum_unsw_doyum başladı: 2026-11-30T17:51:28
+=== ip5_doyum_unsw_doyum bitti (çıkış 0): 2026-11-30T17:55:50
+=== ip7_2x2_unsw başladı: 2026-11-30T17:55:53
+=== ip7_2x2_unsw bitti (çıkış 0): 2026-11-30T18:49:31
+=== ip5_unsw_ana başladı: 2026-11-30T18:49:34
+=== ip5_unsw_ana bitti (çıkış 0): 2026-12-01T02:19:52
+=== ZİNCİR TAMAMLANDI: 2026-12-01T02:19:56

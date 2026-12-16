@@ -1,0 +1,23 @@
+# Doğrudan bağımlılıklar. Sürümler 2026-11-27'de Python 3.12.2 + Windows 11 üzerinde
+# gerçekten kurulan ve tests/test_ortam.py'den geçen sürümlerdir (tahmin değil).
+# Temel: önceki çalışmanın sabitlenmiş sürümleri (önceki çalışma) + PyYAML (YAML kısıt katmanı).
+# Tüm alt bağımlılıkların tam listesi: requirements-lock.txt
+# TabularBench bu ortama KURULMAZ (M2'de ayrı ortam: .venv-tabularbench/).
+#
+# torch CPU sürümü PyTorch'un CPU paket deposundan gelir:
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.15.0+cpu
+numpy==2.5.4
+pandas==3.1.1
+scikit-learn==1.9.1
+scipy==1.18.1
+adversarial-robustness-toolbox==1.20.1
+matplotlib==3.11.2
+jupyter==1.1.1
+pytest==9.2.0
+PyYAML==6.0.4
+# İP2 (2026-11-29): XGBoost — karar (açık yazılmış varsayılanlar); gerçekten kurulan sürüm
+xgboost==3.4.1
+# İP8 (2026-12-02): özellik tabanlı testler (öneri metni, doğrulama planı); gerçekten kurulan sürüm
+hypothesis==6.170.27

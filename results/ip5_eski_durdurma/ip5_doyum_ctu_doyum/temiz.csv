@@ -1,0 +1,2 @@
+deney,split_seed,model,accuracy,precision,recall,f1,fpr,tn,fp,fn,tp,egitim_s
+ip5_doyum_ctu_doyum,1,mlp,0.9996550597291312,0.9874371859296482,0.9656019656019657,0.9763975155279503,9.144947416552355e-05,54670,5,14,393,156.1

@@ -1,0 +1,11 @@
+attack_cat,test,train,toplam
+Normal,37000,56000,93000
+Generic,18871,40000,58871
+Exploits,11132,33393,44525
+Fuzzers,6062,18184,24246
+DoS,4089,12264,16353
+Reconnaissance,3496,10491,13987
+Analysis,677,2000,2677
+Backdoor,583,1746,2329
+Shellcode,378,1133,1511
+Worms,44,130,174
