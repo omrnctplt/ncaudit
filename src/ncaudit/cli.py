@@ -7,7 +7,12 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
+
+import yaml
+
+from . import __version__
 
 
 def _denetle(arg) -> None:
@@ -37,8 +42,16 @@ def _rapor(arg) -> None:
     print(f"Rapor: {rapor_uret(Path(arg.klasor))}")
 
 
+def _utf8_cikis() -> None:
+    for akis in (sys.stdout, sys.stderr):
+        if hasattr(akis, "reconfigure") and (akis.encoding or "").lower().replace("-", "") != "utf8":
+            akis.reconfigure(encoding="utf-8")
+
+
 def main(argv: list[str] | None = None) -> None:
+    _utf8_cikis()
     ap = argparse.ArgumentParser(prog="ncaudit", description="NIDS için kısıt farkında dayanıklılık test aracı")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     alt = ap.add_subparsers(dest="komut", required=True)
     a = alt.add_parser("denetle", help="veri seti YAML'ını doğrula ve temiz veriyi denetle")
     a.add_argument("yaml")
@@ -51,7 +64,13 @@ def main(argv: list[str] | None = None) -> None:
     c.add_argument("klasor")
     c.set_defaults(f=_rapor)
     arg = ap.parse_args(argv)
-    arg.f(arg)
+    from .constraints.schema import SemaHatasi
+    try:
+        arg.f(arg)
+    except (SemaHatasi, FileNotFoundError, yaml.YAMLError) as e:
+        mesaj = " ".join(str(e).split())
+        print(f"ncaudit: hata: {mesaj}", file=sys.stderr)
+        raise SystemExit(2) from None
 
 
 if __name__ == "__main__":
