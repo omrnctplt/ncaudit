@@ -1,0 +1,76 @@
+# Örnek veri seti tanımı: SENTETİK akış verisi (examples/ornek_veri_uret.py üretir).
+# Gerçek trafik değildir; yalnız aracın veri indirmeden denenmesi içindir.
+# Kullanım (depo kökünden):  ncaudit denetle examples/ornek_veri.yaml
+schema_version: 1
+
+dataset:
+  name: ornek_sentetik
+  files: [ornek_akislar.csv]           # bu YAML'ın klasörüne göre de aranır
+  label: etiket
+  positive: 1
+  exclude: []
+  categorical: [proto]
+  deduplicate: false
+  split: {method: stratified, test_size: 0.3, val_size: 0.0, seed: 42}
+
+params:
+  beta: 2                              # göreli bütçe: temel sütun en çok beta katına çıkabilir
+
+features:
+  defaults: {type: auto}               # train'de tüm değerleri tamsayı olan sütun int, diğerleri real
+
+levels:
+  K0:
+    description: Kısıtsız (yalnız train sınırları)
+    mutable: ['*']
+    bounds: data
+
+  K1:
+    description: Maske + yalnızca artırılabilir + sınırlar
+    mutable: [sure, paket, bayt, ort_paket_boyu, hiz]
+    increase_only: [sure, paket, bayt]
+    bounds: data
+
+  K_generic:
+    extends: K1
+    description: K1 + tamsayı tipi + veride kesin sağlanan ilişkiler (türetilmişler onarımla)
+    enforce_types: true
+    relations:
+      - name: ort_paket_boyu_tanimi
+        expr: "ort_paket_boyu == round_half_up(bayt / paket)"
+      - name: hiz_tanimi
+        expr: "hiz == paket / sure"
+        rtol: 0.01
+      - name: paket_ust
+        expr: "bayt <= 1500 * paket"
+    derived:
+      - target: ort_paket_boyu
+        expr: "round_half_up(safe_div(bayt, paket, 1))"
+      - target: hiz
+        expr: "safe_div(paket, sure, 0)"
+
+  K2:
+    extends: K_generic
+    description: K_generic + alt paket boyu + göreli bütçe; yalnız temel sütunlar pertürbe edilir
+    perturb: [sure, paket, bayt]
+    add_relations:
+      - name: paket_alt
+        expr: "bayt >= 40 * paket"
+      - foreach: {c: [sure, paket, bayt]}
+        name: "butce_{c}"
+        expr: "{c} <= {beta} * orig({c})"
+        atol: 1.0e-9
+    derived:
+      - target: sure
+        expr: "max(min(sure, {beta} * orig(sure)), orig(sure))"
+      - foreach: {c: [paket, bayt]}
+        target: "{c}"
+        expr: "max(min({c}, floor({beta} * orig({c}) + 1.0e-9)), orig({c}))"
+      - target: paket
+        expr: "max(min(paket, floor(bayt / 40)), orig(paket))"
+      - target: bayt
+        expr: "min(max(bayt, ceil(40 * paket)), floor(1500 * paket))"
+      - target: ort_paket_boyu
+        expr: "round_half_up(safe_div(bayt, paket, 1))"
+      - target: hiz
+        expr: "safe_div(paket, sure, 0)"
