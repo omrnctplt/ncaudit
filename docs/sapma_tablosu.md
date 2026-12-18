@@ -1,6 +1,6 @@
 # Ön kayıtlı analiz planından sapmalar
 
-Deneylere başlamadan önce bir analiz planı yazılmış ve sabitlenmiştir. Plan deneylerden önce projenin özel geliştirme deposuna commit edilmiştir; herkese açık bir kayıt sistemine kaydedilmemiştir ve tek commit'le başlayan bu açık deponun geçmişi o kaydı içermez. Plan şunları sabitler: birincil ölçü, 8 tek yönlü Wilcoxon testi, Holm düzeltmesi, etki büyüklükleri ve duyarlılık analizi. Aşağıdaki tabloda bu plandan her sapma ayrı bir satırda verilmiştir. Tablonun biçimi Willroth ve Atherton (2024) şablonunu izler: her sapmanın türü, nedeni, zamanlaması ve okura etkisi belirtilir. Sapmaların yanlılık riskini değerlendirmek için en önemli bilgi zamanlamadır: sonuçlar bilinmeden yapılan bir değişiklik, sonuçlar bilindikten sonra yapılandan daha az risk taşır (Lakens, 2024).
+Deneylere başlamadan önce bir analiz planı yazılmış ve sabitlenmiştir: birincil ölçü, 8 tek yönlü Wilcoxon testi, Holm düzeltmesi, etki büyüklükleri ve duyarlılık analizi. Aşağıdaki tabloda bu plandan her sapma ayrı bir satırda verilmiştir. Tablonun biçimi Willroth ve Atherton (2024) şablonunu izler: her sapmanın türü, nedeni, zamanlaması ve okura etkisi belirtilir. Sapmaların yanlılık riskini değerlendirmek için en önemli bilgi zamanlamadır: sonuçlar bilinmeden yapılan bir değişiklik, sonuçlar bilindikten sonra yapılandan daha az risk taşır (Lakens, 2024).
 
 ## Sapma tablosu
 

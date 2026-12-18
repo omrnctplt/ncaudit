@@ -1,6 +1,6 @@
 # Analiz planı (İP5) — deneylerden ÖNCE donduruldu
 
-> Karar (2026-11-29). Bu dosya, tam deneylerin sonuçları görülmeden projenin özel geliştirme deposuna commit edilmiştir (açık deponun tek commit'lik geçmişi bu kaydı içermez); sonradan
+> Karar (2026-11-29). Bu dosya, tam deneylerin sonuçları görülmeden commit edilmiştir; sonradan
 > değiştirilirse değişiklik ve gerekçesi ayrıca yazılır. Uygulama: `src/ncaudit/stats/`, deney YAML'ları `configs/experiments/ip5_*.yaml`.
 
 ## Birincil ölçü
