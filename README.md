@@ -1,9 +1,32 @@
-# ncaudit — NIDS için Kısıt Farkında Dayanıklılık Test Aracı
+# ncaudit
 
-**Bitirme projesi:** "Ağ Saldırı Tespit Sistemleri için Kısıt Farkında Dayanıklılık Test Aracının Tasarımı ve Gerçekleştirimi" (SBTÜ Bilgisayar Mühendisliği).
+[![testler](https://github.com/omrnctplt/ncaudit/actions/workflows/testler.yml/badge.svg)](https://github.com/omrnctplt/ncaudit/actions/workflows/testler.yml)
+![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
+[![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-green)](LICENSE)
 
-> **Durum:** Araç çalışıyor. İki veri seti (UNSW-NB15, CTU-13 Neris) ve üç model (MLP, 1D-CNN, XGBoost) üzerinde tam deneyler ve
-> ön kayıtlı istatistiksel analiz tamamlandı. Üçüncü bir veri seti (NF-UNSW-NB15-v2) kod değiştirmeden, yalnızca YAML yazılarak çalıştırıldı.
+**Ağ saldırı tespit modelleri (NIDS) için kısıt farkında dayanıklılık test aracı.**
+Bir tespit modelinin adversarial saldırıyla ne kadar kolay atlatıldığını, saldırganın gerçekte neyi değiştirebileceğini
+tanımlayan kısıtlar altında ölçer. Kısıtlar kodda değil, bir YAML dosyasında yazılır.
+
+![Kısıt seviyelerine göre geçerli kaçış oranı: iki veri seti, iki model, 10 tohum](results/grafikler/sekil1_seviyeler.png)
+
+Kısıtsız saldırı (K0) neredeyse her örnekte modeli atlatıyor. Aynı saldırı NIDS'e özgü kurallarla (K2) sınırlandığında
+geçerli kaçış UNSW-NB15'te %5–7'ye, CTU-13'te %0,1'e düşüyor. Kısıtsız ölçüm tehdidi olduğundan büyük gösteriyor.
+
+Bitirme projesi: "Ağ Saldırı Tespit Sistemleri için Kısıt Farkında Dayanıklılık Test Aracının Tasarımı ve Gerçekleştirimi"
+(SBTÜ Bilgisayar Mühendisliği).
+
+## İçindekiler
+
+- [Fikir](#fikir)
+- [Sonuçlar](#sonuçlar)
+- [Rapor çıktısı](#rapor-çıktısı)
+- [Etik ve kullanım sınırı](#etik-ve-kullanım-sınırı)
+- [Kurulum](#kurulum-windows-11-powershell)
+- [Kullanım](#kullanım)
+- [Veri](#veri)
+- [Klasör yapısı](#klasör-yapısı)
+- [Belgeler](#belgeler)
 
 ## Fikir
 
@@ -30,6 +53,46 @@ Hodges–Lehmann güven aralıkları) içeren bir HTML/CSV rapor üretir.
 
 **Tasarım ilkesi:** Yeni bir veri seti eklemek için kod değil, yalnızca yeni bir YAML dosyası gerekir.
 **Katkı:** Genel ve alana özgü değerlendirme arasındaki farkı ölçen, NIDS'e özgü bir kısıt katmanı.
+
+## Sonuçlar
+
+Birleşik geçerli kaçış oranı (%), 10 bölme tohumunun medyanı. Payda, modelin temiz veride yakaladığı saldırı örnekleridir.
+
+| Veri seti | Model | K0 | K1 | K_generic | K2 |
+|---|---|---:|---:|---:|---:|
+| UNSW-NB15 | MLP | 97,3 | 37,0 | 25,3 | 4,6 |
+| UNSW-NB15 | 1D-CNN | 100,0 | 30,3 | 15,0 | 7,0 |
+| CTU-13 (Neris) | MLP | 100,0 | 100,0 | 99,7 | 0,1 |
+| CTU-13 (Neris) | 1D-CNN | 100,0 | 100,0 | 54,8 | 0,1 |
+
+Ön kayıtlı sekiz karşılaştırmanın (K1 > K_generic ve K_generic > K2; iki veri seti, iki model) sekizi de Holm düzeltmesinden
+sonra anlamlı çıktı. Test tablosu: [`results/ip6_analiz/birincil/ozet.md`](results/ip6_analiz/birincil/ozet.md),
+analiz planı: [`docs/analiz_plani.md`](docs/analiz_plani.md).
+
+K2'nin etkisinin çoğu göreli bütçeden (β) geliyor. Bütçe gevşedikçe geçerli kaçış genel kısıtların düzeyine yaklaşıyor:
+
+![Göreli bütçe β'ya göre geçerli kaçış](results/grafikler/sekil2_beta.png)
+
+Kuralları ve bütçeyi ayıran 2×2 keşifsel deney de aynı şeyi gösteriyor:
+
+![Kurallar × bütçe ayrıştırması](results/grafikler/sekil3_2x2.png)
+
+Üçüncü bir veri seti (NF-UNSW-NB15-v2) kod değiştirmeden, yalnızca YAML yazılarak çalıştırıldı
+([`results/tasinabilirlik/`](results/tasinabilirlik/)).
+
+XGBoost'un gradyanı olmadığı için MLP'den aktarımla değerlendirildi; o sonuçlar alt sınırdır ve her deneyin raporunda yer alır.
+
+## Rapor çıktısı
+
+`ncaudit rapor` her deney klasörüne özet CSV'ler, bir grafik ve tek dosyalık bir HTML rapor yazar:
+
+![HTML rapor: temiz performans ve saldırı altındaki özet tablo](docs/images/rapor_html.png)
+
+Rapordaki grafik, seviye başına birleşik geçerli kaçışı beyaz kutu ve aktarım için ayrı gösterir:
+
+![UNSW-NB15 ana deneyinin rapor grafiği](results/ip5_unsw_ana/gecerli_kacis.png)
+
+Depodaki örnek rapor: [`results/ip5_unsw_ana/rapor.html`](results/ip5_unsw_ana/rapor.html) (indirip tarayıcıda açın).
 
 ## Etik ve kullanım sınırı
 
@@ -133,7 +196,7 @@ Veri dosyaları git'e eklenmez; resmî kaynaktan indirilip `data/raw/` altına k
 ## Klasör yapısı
 
 ```
-src/ncaudit/        paket: constraints, attacks, validity, evaluation, stats, report, cli.py
+src/ncaudit/        paket: constraints, attacks, models, evaluation, stats, report, deney.py, cli.py
 configs/datasets/   veri seti YAML'ları
 configs/experiments/ deney YAML'ları
 docs/               tehdit modeli, analiz planı, pilot sonuçları, literatür, referans sonuçlar
@@ -142,6 +205,17 @@ scripts/            deney zincirleri ve analiz betikleri
 data/               veri (git dışı)
 results/            deney çıktıları (CSV + PNG + HTML)
 ```
+
+## Belgeler
+
+| Belge | İçerik |
+|---|---|
+| [`docs/tehdit_modeli.md`](docs/tehdit_modeli.md) | Saldırganın neyi değiştirebildiği, kısıt seviyelerinin gerekçesi |
+| [`docs/yeni_veri_seti_kilavuzu.md`](docs/yeni_veri_seti_kilavuzu.md) | Yeni veri seti için YAML yazımı, adım adım |
+| [`docs/m3_yaml_motoru.md`](docs/m3_yaml_motoru.md) | Kısıt dilinin ve motorunun doğrulaması |
+| [`docs/analiz_plani.md`](docs/analiz_plani.md) | Ön kayıtlı istatistiksel analiz planı |
+| [`docs/sapma_tablosu.md`](docs/sapma_tablosu.md) | Plandan sapmalar ve gerekçeleri |
+| [`docs/literatur_inceleme.md`](docs/literatur_inceleme.md) | Literatür incelemesi |
 
 ## Lisans
 
