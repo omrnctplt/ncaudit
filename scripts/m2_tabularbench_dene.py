@@ -25,6 +25,14 @@ import numpy as np
 import pandas as pd
 
 
+def goreli_yol(yol: Path) -> str:
+    mutlak = yol.resolve()
+    try:
+        return mutlak.relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        return mutlak.name
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ctu", type=Path, default=Path("data/raw/ctu13"))
@@ -47,7 +55,7 @@ def main() -> None:
     rapor["surumler"] = {"python": platform.python_version(), "torch": torch.__version__, "numpy": np.__version__,
                          "pandas": pd.__version__, "sklearn": sklearn.__version__,
                          "pymoo": getattr(pymoo, "__version__", "?"), "tabularbench_commit": commit,
-                         "tabularbench_yolu": str(Path(tabularbench.__file__).parent)}
+                         "tabularbench_yolu": goreli_yol(Path(tabularbench.__file__).parent)}
 
     veri = CsvDataSource(path=str(arg.ctu / "ctu_13_neris.csv"))
     meta = CsvDataSource(path=str(arg.ctu / "ctu_13_neris_metadata.csv"))

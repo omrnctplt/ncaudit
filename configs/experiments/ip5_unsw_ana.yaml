@@ -1,4 +1,4 @@
-# Karar (2026-11-29). Analiz planı: docs/analiz_plani.md (donduruldu).
+# Analiz planı: docs/analiz_plani.md (donduruldu).
 # Mod/λ: yalnız train saldırı örnekleriyle seçildi (results/ip3/).
 name: ip5_unsw_ana
 dataset: configs/datasets/unsw_nb15.yaml
@@ -10,7 +10,7 @@ attack: {eps: 0.15, steps: 50, restarts: 5, max_samples: 5000}
 levels:
   K0:                 {mode: duz}
   K1:                 {mode: duz}
-  K_generic:          {mode: duz, penalty: 1.0}       # results/ip3/v2_guvenli_K_generic/ (düzeltilmiş durdurma, 2026-11-29)
+  K_generic:          {mode: duz, penalty: 1.0}       # results/ip3/v2_guvenli_K_generic/ (düzeltilmiş durdurma)
   K_generic_onarimli: {mode: duz, penalty: 0.1}       # results/ip3/v2_guvenli_K_generic_onarimli/ (düzeltilmiş durdurma)
   K2:                 {mode: turevli}
 transfer: {source: mlp, targets: [cnn, xgb]}

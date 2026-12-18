@@ -1,4 +1,4 @@
-# Karar (2026-11-29). Analiz planı: docs/analiz_plani.md (donduruldu).
+# Analiz planı: docs/analiz_plani.md (donduruldu).
 # Mod/λ: yalnız train saldırı örnekleriyle seçildi (results/ip3/).
 name: ip5_doyum_ctu_doyum
 dataset: configs/datasets/ctu13_neris.yaml

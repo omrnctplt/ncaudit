@@ -41,6 +41,10 @@ results/**/cache/
 results/**/raw/
 results/**/*.parquet
 results/**/ornek_*.csv
+results/**/maskeler/
+
+# README'deki hızlı deneme çıktısı
+results/ornek_deney/
 
 # Editör / işletim sistemi
 .vscode/
@@ -53,13 +57,13 @@ node_modules/
 # belge_pdf.py ara çıktısı
 docs/*.html
 
-# Bitirme raporu ve Ek B GitHub'a konmaz (Ömer kararı, 2026-12-13); yerelde docs/ altında durur
+# Bitirme raporu ve Ek B (yalnız yerel)
 docs/graduation_report.md
 docs/graduation_report.pdf
 docs/report_appendix_b.md
 docs/report_appendix_b.pdf
 
-# Yerel çalışma ve asistan dosyaları (depoya girmez)
+# Yerel çalışma notları ve araç dosyaları
 CLAUDE.md
 .claude/
 NOTLAR.md

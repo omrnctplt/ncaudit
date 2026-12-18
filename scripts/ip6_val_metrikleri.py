@@ -29,7 +29,7 @@ def main() -> None:
     arg = ap.parse_args()
     cfg = deney_yukle(arg.deney)
     (arg.out / "models").mkdir(parents=True, exist_ok=True)
-    eski = Path("results/ip5_eski_durdurma") / cfg["name"] / "temiz.csv"     # ilk sürüm sonuçları taşındıysa (2026-11-29)
+    eski = Path("results/ip5_eski_durdurma") / cfg["name"] / "temiz.csv"     # ilk sürüm sonuçları taşındıysa
     temiz = pd.read_csv(eski if eski.exists() else Path("results") / cfg["name"] / "temiz.csv")
     tanim = yukle(cfg["dataset"])
     f = arg.out / f"val_{cfg['name']}_t{arg.tohumlar[0]}.csv"   # paralel süreçler ayrı dosyaya yazar
