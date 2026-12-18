@@ -1,5 +1,4 @@
-"""1D-CNN — Azizjon, Jumabek ve Kim (2020), "1D-CNN 3 layer" topolojisi (Tablo III), iki gerekçeli sapmayla
-(karar, 2026-11-29):
+"""1D-CNN — Azizjon, Jumabek ve Kim (2020), "1D-CNN 3 layer" topolojisi (Tablo III), iki gerekçeli sapmayla:
   * Etkinleştirme ReLU (makalede sigmoid en iyiydi; ReLU MLP ile aynı ve doyan sigmoid gradyan maskelemesine yol açabilir).
   * Havuzlama stride 2 (makalenin metni "21*1*32" ile 42 → 21 küçülmeyi gerektiriyor; tablodaki "(2,1)" ile çelişiyor).
 Eğitim düzeni MLP ile aynı (Adam 1e-3, 20 epoch, batch 64); doğrulama kümesi / erken durdurma yok (test hiçbir ayara girmez).

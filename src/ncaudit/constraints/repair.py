@@ -5,9 +5,9 @@ Sıra (her seviye için aynı, YAML'dan bağımsız kod):
   2. Yalnızca artırılabilir sütunlar orijinalin altına inemez:            x = max(x, orig)
   3. Sınırlar:                                                           x = clip(x, alt, üst)
   4. enforce_types ise doğrudan değiştirilen tamsayı sütunlar yarıya-yukarı yuvarlanır (ve 2. adım yinelenir).
-  5. YAML'daki `derived` adımları SIRAYLA uygulanır (her adım bir sütuna atama; önceki adımların sonucunu görür).
+  5. YAML'daki `derived` adımları sırayla uygulanır (her adım bir sütuna atama; önceki adımların sonucunu görür).
      Türetilmiş sütunlar, bütçe tavanları, paket boyutu düzeltmeleri, protokol kuralları... hepsi burada, YAML'da yazılır.
-  6. Değiştirilebilir sayısal sütunlar sınırlara son kez kırpılır (eski koddaki [0,1] kırpmasının karşılığı);
+  6. Değiştirilebilir sayısal sütunlar sınırlara son kez kırpılır;
      kırpma gereken satırlar `kirpildi` olarak döner (kırpma bir ilişkiyi bozduysa denetleyici yakalar).
 
 Aynı fonksiyon (`onar_sozluk`) NumPy ve PyTorch arka uçlarıyla çalışır; torch'ta `TorchArkaUc(duz_gecis=True)` ile
@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+import torch
 
 from .engine import CozulmusSeviye
 from .expr import NumpyArkaUc
@@ -99,10 +100,6 @@ def _kirp(x, alt, ust, au):
 
 
 def _fark(a, b):
-    try:
-        import torch
-        if isinstance(a, torch.Tensor):
-            return (a != b).detach()
-    except ImportError:  # pragma: no cover
-        pass
+    if isinstance(a, torch.Tensor):
+        return (a != b).detach()
     return np.asarray(a) != np.asarray(b)

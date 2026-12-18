@@ -5,7 +5,7 @@
       files: [data/raw/UNSW_NB15_training-set.csv, data/raw/UNSW_NB15_testing-set.csv]  # alt alta birleştirilir
       label: label                 # ikili etiket sütunu (1 = saldırı)
       positive: 1                  # isteğe bağlı; etiketin "saldırı" değeri
-      exclude: [id, attack_cat]    # veride kalır ama model girdisi DEĞİLDİR (meta / sızıntı riski)
+      exclude: [id, attack_cat]    # veride kalır ama model girdisi değildir (meta / sızıntı riski)
       categorical: [proto, service, state]   # model tarafında one-hot kodlanacak sütunlar
       deduplicate: true            # özellik + etiket üzerinden birebir kopyalar silinir (ilk kopya kalır)
       split:
@@ -15,7 +15,7 @@
         seed: 42
         # by_index: train_end: 143046  (ilk N satır train+val, kalanı test)
 
-Ölçekleme ve one-hot kodlama burada YAPILMAZ (model tarafında, yalnız train'e fit edilerek yapılır).
+Ölçekleme ve one-hot kodlama burada yapılmaz (model tarafında, yalnız train'e fit edilerek yapılır).
 Ham dosyalar yalnızca okunur.
 """
 from __future__ import annotations
