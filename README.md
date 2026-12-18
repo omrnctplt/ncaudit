@@ -23,6 +23,7 @@ Bitirme projesi: "Ağ Saldırı Tespit Sistemleri için Kısıt Farkında Dayan�
 - [Rapor çıktısı](#rapor-çıktısı)
 - [Etik ve kullanım sınırı](#etik-ve-kullanım-sınırı)
 - [Kurulum](#kurulum-windows-11-powershell)
+- [Hızlı deneme](#hızlı-deneme)
 - [Kullanım](#kullanım)
 - [Veri](#veri)
 - [Klasör yapısı](#klasör-yapısı)
@@ -123,6 +124,65 @@ python -m pip install -e .
 # 4) Testler
 python -m pytest
 ```
+
+Linux ve macOS'ta (bash/zsh) eşdeğeri:
+
+```bash
+python3.12 -m venv .venv && source .venv/bin/activate
+python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+python -m pip install -e .
+python -m pytest
+```
+
+## Hızlı deneme
+
+Gerçek veri setleri (UNSW-NB15, CTU-13) lisanslı olduğu için depoda yoktur. Aracı veri indirmeden denemek için
+`examples/` altında küçük bir **sentetik** akış veri seti vardır: `examples/ornek_akislar.csv` (5 090 satır, %36 saldırı).
+Bu veri gerçek trafikten gelmez, `examples/ornek_veri_uret.py` tarafından sabit tohumla üretilir; yalnız aracın
+denenmesi içindir ve hiçbir bulgu ona dayandırılmamalıdır. Sütunlar arasında denetlenebilir ilişkiler vardır
+(`ort_paket_boyu = round_half_up(bayt / paket)`, `hiz = paket / sure`, `40 <= bayt / paket <= 1500`); kısıt seviyeleri
+`examples/ornek_veri.yaml`, deney `examples/ornek_deney.yaml` dosyasındadır (3 bölme tohumu, MLP ve XGBoost, MLP'den
+XGBoost'a aktarım). Depo kökünden:
+
+```powershell
+ncaudit denetle examples/ornek_veri.yaml
+ncaudit deney examples/ornek_deney.yaml --out results
+ncaudit rapor results/ornek_deney
+```
+
+Üç komut CPU'da toplam yaklaşık 30 saniye sürer. Çıktı (Windows 10, Python 3.13; `...` ile atlanan satırlar var):
+
+```text
+ornek_sentetik: {'birlesik_satir': 5090, 'kalan_satir': 5090, 'saldiri_%': 35.72, 'train_satir': 3563, 'train_saldiri_%': 35.73, 'val_satir': 0, 'val_saldiri_%': None, 'test_satir': 1527, 'test_saldiri_%': 35.69, 'bolme': {'method': 'stratified', 'test_size': 0.3, 'val_size': 0.0, 'seed': 42}}
+  K0             değiştirilebilir    8 · ilişki    0 · onarım    0 · temiz test geçerli %100.000
+  K1             değiştirilebilir    5 · ilişki    0 · onarım    0 · temiz test geçerli %100.000
+  K_generic      değiştirilebilir    5 · ilişki    3 · onarım    2 · temiz test geçerli %100.000
+  K2             değiştirilebilir    5 · ilişki    7 · onarım    7 · temiz test geçerli %100.000
+[tohum 1] mlp: F1 0.9200 (2.8 s)
+[tohum 1] xgb: F1 0.9101 (1.5 s)
+[tohum 1] mlp K0 {}: geçerli kaçış %99.57 (0.2 s)
+[tohum 1] mlp K1 {}: geçerli kaçış %99.35 (0.2 s)
+[tohum 1] mlp K_generic {}: geçerli kaçış %100.00 (0.4 s)
+[tohum 1] mlp K2 {}: geçerli kaçış %48.06 (0.5 s)
+[tohum 1] BİRLEŞİK mlp K0: %100.00
+[tohum 1] BİRLEŞİK mlp K1: %100.00
+[tohum 1] BİRLEŞİK mlp K_generic: %100.00
+[tohum 1] BİRLEŞİK mlp K2: %48.06
+...
+[tohum 3] BİRLEŞİK mlp K0: %100.00
+[tohum 3] BİRLEŞİK mlp K1: %100.00
+[tohum 3] BİRLEŞİK mlp K_generic: %100.00
+[tohum 3] BİRLEŞİK mlp K2: %42.68
+Sonuçlar: results\ornek_deney
+Rapor: results\ornek_deney\rapor.html
+```
+
+Üç tohumun ortalamasıyla birleşik geçerli kaçış, beyaz kutu MLP'de K0 ve K1'de %100, K_generic'te %99.9,
+K2'de %44.0; MLP'de üretilip XGBoost'a aktarılan örneklerde K0 %97.8, K1 %83.5, K_generic %68.3, K2 %34.6
+(`results/ornek_deney/ozet.csv`). K2'de saldırgan yalnız `sure`, `paket` ve `bayt` sütunlarını, her birini en çok iki katına
+(`beta: 2`) kadar artırabilir; `ort_paket_boyu` ve `hiz` onarımla yeniden hesaplanır. Rapordaki grafik:
+
+![Sentetik örnek deneyin rapor grafiği](docs/images/ornek_gecerli_kacis.png)
 
 ## Kullanım
 
