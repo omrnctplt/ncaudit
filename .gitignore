@@ -41,6 +41,10 @@ results/**/cache/
 results/**/raw/
 results/**/*.parquet
 results/**/ornek_*.csv
+results/**/maskeler/
+
+# README'deki hızlı deneme çıktısı
+results/ornek_deney/
 
 # Editör / işletim sistemi
 .vscode/
