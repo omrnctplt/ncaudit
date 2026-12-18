@@ -42,14 +42,14 @@ def _rapor(arg) -> None:
     print(f"Rapor: {rapor_uret(Path(arg.klasor))}")
 
 
-def _utf8_cikis() -> None:
+def _yazilamayan_karakterde_dusme() -> None:
     for akis in (sys.stdout, sys.stderr):
-        if hasattr(akis, "reconfigure") and (akis.encoding or "").lower().replace("-", "") != "utf8":
-            akis.reconfigure(encoding="utf-8")
+        if hasattr(akis, "reconfigure"):
+            akis.reconfigure(errors="replace")
 
 
 def main(argv: list[str] | None = None) -> None:
-    _utf8_cikis()
+    _yazilamayan_karakterde_dusme()
     ap = argparse.ArgumentParser(prog="ncaudit", description="NIDS için kısıt farkında dayanıklılık test aracı")
     ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     alt = ap.add_subparsers(dest="komut", required=True)

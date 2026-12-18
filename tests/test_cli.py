@@ -1,4 +1,5 @@
 """Komut satırı arayüzü: sürüm, hata mesajları ve rapor alt komutu (ham veri gerektirmez)."""
+import io
 import subprocess
 import sys
 
@@ -11,7 +12,7 @@ from ncaudit.cli import main
 
 def _calistir(*arg):
     return subprocess.run([sys.executable, "-m", "ncaudit.cli", *arg], capture_output=True, text=True,
-                          encoding="utf-8", timeout=300)
+                          encoding="utf-8", errors="replace", timeout=300)
 
 
 def test_surum(capsys):
@@ -21,10 +22,24 @@ def test_surum(capsys):
     assert capsys.readouterr().out.strip() == f"ncaudit {ncaudit.__version__}"
 
 
-def test_yardim_yonlendirilmis_ciktida_turkce_karakter():
+def test_yardim_yonlendirilmis_ciktida_dusmez():
     r = _calistir("--help")
     assert r.returncode == 0
-    assert "için" in r.stdout
+    assert r.stdout.startswith("usage: ncaudit")
+    assert "Traceback" not in r.stderr
+
+
+def test_cp1252_akista_turkce_karakter_dusmez(monkeypatch):
+    akis = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+    monkeypatch.setattr(sys, "stdout", akis)
+    with pytest.raises(SystemExit) as e:
+        main(["--help"])
+    assert e.value.code == 0
+    print("ş ğ ı")
+    akis.flush()
+    metin = akis.buffer.getvalue().decode("cp1252")
+    assert "için" in metin
+    assert "? ? ?" in metin
 
 
 def test_olmayan_yaml_tek_satir_hata(tmp_path, capsys):
