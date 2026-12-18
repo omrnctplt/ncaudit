@@ -1,4 +1,4 @@
-﻿# K2 denetleyici düzeltmesinden sonra UNSW yeniden koşusu (docs/analiz_plani.md, değişiklik kaydı). Kaldığı yerden devam eder.
+﻿# K2 denetleyici düzeltmesinden sonra UNSW yeniden koşusu (docs/analiz_plani.md, değişiklik kaydı 2026-11-30). Kaldığı yerden devam eder.
 # Kullanım (proje kökünden):  powershell -ExecutionPolicy Bypass -File scripts\k2_duzeltme_kos.ps1
 $ErrorActionPreference = "Continue"
 Set-Location (Split-Path -Parent $PSScriptRoot)

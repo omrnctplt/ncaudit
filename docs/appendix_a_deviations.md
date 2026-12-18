@@ -1,6 +1,6 @@
 # Appendix A. Deviations from the Pre-registered Analysis Plan
 
-An analysis plan was written and frozen before the experiments started (frozen in version control; not publicly registered). It fixed the primary measure, the 8 one-sided Wilcoxon tests, the Holm correction, the effect sizes and the sensitivity analysis. The table below lists each deviation from that plan in its own row. Its format follows the template of Willroth and Atherton (2024): for each deviation it gives the type, the reason, the timing and the impact on the reader. Timing is the most important information for judging the risk of bias: a change made before the results are known carries less risk than one made after (Lakens, 2024).
+An analysis plan was written and frozen before the experiments started. It was committed to the project's private development repository before the experiments; it was not publicly registered, and the history of this public repository, which starts from a single commit, does not contain that record. It fixed the primary measure, the 8 one-sided Wilcoxon tests, the Holm correction, the effect sizes and the sensitivity analysis. The table below lists each deviation from that plan in its own row. Its format follows the template of Willroth and Atherton (2024): for each deviation it gives the type, the reason, the timing and the impact on the reader. Timing is the most important information for judging the risk of bias: a change made before the results are known carries less risk than one made after (Lakens, 2024).
 
 ## Deviation table
 

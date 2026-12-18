@@ -1,8 +1,8 @@
 """M3.5 — Onarımın (repair) doğrulanması: UNSW-NB15, yalnız YAML + genel motor.
 
-1. fit sabitleri train'den: eski çalışmanın ölçekleriyle (önceki çalışma / tutarlilik_iliskiler.csv) karşılaştır.
+1. fit sabitleri train'den: pilot çalışmanın ölçekleriyle (docs/pilot_sonuclari.md, tutarlilik_iliskiler.csv) karşılaştır.
 2. Gerçek test saldırı örneklerine PGD benzeri rastgele bozulma (ε = 0,15; train aralığının kesri; artırma ve azaltma
-   karışık) → onar() → denetle(). Eski çalışmada "onarılan örneklerin K2-geçerli oranı %99,3–99,5" idi (önceki çalışma, H2).
+   karışık) → onar() → denetle(). Pilot çalışmada "onarılan örneklerin K2-geçerli oranı %99,3–99,5" idi (docs/pilot_sonuclari.md, H2).
    β ∈ {1,1; 1,5; 2; 5} için K1_butce, K_generic, K2.
 3. NumPy ve torch (düz geçiş) onarımı aynı sonucu veriyor mu; torch'ta gradyan akıyor mu?
 

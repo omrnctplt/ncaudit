@@ -1,4 +1,4 @@
-﻿# 2×2 keşifsel ayrıştırma zinciri (docs/analiz_plani.md, değişiklik kaydı). Kaldığı yerden devam eder.
+﻿# 2×2 keşifsel ayrıştırma zinciri (docs/analiz_plani.md, değişiklik kaydı 2026-11-30). Kaldığı yerden devam eder.
 # Kullanım (proje kökünden):  powershell -ExecutionPolicy Bypass -File scripts\ip7_kos.ps1
 $ErrorActionPreference = "Continue"
 Set-Location (Split-Path -Parent $PSScriptRoot)

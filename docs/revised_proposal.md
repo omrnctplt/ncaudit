@@ -180,7 +180,7 @@ Values are mean valid evasion rates (%) over 10 seeds. Clean F1 of XGBoost: 0.90
 
 \*K_generic values for CTU-13 1D-CNN vary widely across seeds: four seeds 2.1–10.9%, two seeds about 55%, four seeds 93–100%.
 
-**Hypothesis tests.** Eight one-sided tests were specified in an analysis plan frozen in version control before the experiments:
+**Hypothesis tests.** Eight one-sided tests were specified in an analysis plan frozen before the experiments (committed to the private development repository; the history of the public repository does not contain that record, see Appendix A):
 - T1: K1 > K_generic, for each dataset × white-box model
 - T2: K_generic > K2, for each dataset × white-box model
 

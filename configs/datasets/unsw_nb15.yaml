@@ -1,6 +1,6 @@
 # UNSW-NB15 — veri seti ve kısıt tanımı (ncaudit)
-# Kaynaklar: docs/tehdit_modeli.md v1.2 (K1, K2), docs/karar_k_generic.md (K_generic; Ömer onayı 2026-11-28),
-#            önceki çalışma (veri kararları), docs/m1_ozellik_alt_kumesi.md (42 özellik).
+# Kaynaklar: docs/tehdit_modeli.md v1.2 (K1, K2), docs/karar_k_generic.md (K_generic),
+#            docs/pilot_sonuclari.md (pilot çalışmanın veri kararları), docs/m1_ozellik_alt_kumesi.md (42 özellik).
 # Bütün kurallar ORİJİNAL birimlerde yazılır. Ölçekleme/one-hot model tarafında, yalnız train'e fit edilerek yapılır.
 schema_version: 1
 
@@ -13,15 +13,15 @@ dataset:
   positive: 1
   exclude: [id, attack_cat]            # id: satır numarası; attack_cat: etiketin ayrıntısı (sızıntı) — raporda kırılım için
   categorical: [proto, service, state]
-  deduplicate: true                    # karar 2026-11-07 (seçenek B): 42 özellik + label üzerinden
+  deduplicate: true                    # pilot kararı (seçenek B): 42 özellik + label üzerinden
   split: {method: stratified, test_size: 0.3, val_size: 0.0, seed: 42}   # pilot yapılandırması (kabul testi)
 
 params:
   beta: 2                              # göreli bütçe (ana sonuç); deneyde 1.1, 1.5, 5 ile değiştirilir.
-  beta_sinirsiz: 1000000                # yalnız K2_butcesiz (2×2 keşifsel ayrıştırma, 2026-11-30); β = 10⁶ deneyiyle aynı
+  beta_sinirsiz: 1000000                # yalnız K2_butcesiz (2×2 keşifsel ayrıştırma); β = 10⁶ deneyiyle aynı
                                        # β = ∞ (bütçesiz) için sayı verilemez: bütçe kuralları olmayan ayrı bir seviye gerekir.
 
-# Yalnız TRAIN verisinden tahmin edilen sabitler (zayıf/oran kuralları için ölçek; önceki çalışma tablosundaki "ölçek").
+# Yalnız TRAIN verisinden tahmin edilen sabitler (zayıf/oran kuralları için ölçek; pilot çalışmanın tutarlılık tablosundaki "ölçek").
 # Tahminci: hedef / formül oranının medyanı, iki tarafın da > 0 olduğu satırlarda (eski estimate_scale ile aynı).
 fit:
   sload_olcek:  {median: "sload / (sbytes / dur)",        where: "dur > 0 and sbytes > 0 and sload > 0"}
@@ -46,7 +46,7 @@ levels:
     increase_only: [dur, spkts, sbytes, sjit, ackdat, tcprtt]                         # A
     bounds: data
 
-  # K1 + göreli bütçe: pilot ve kabul testinin K1'i (önceki çalışma; "K1'de ayrıca tcprtt")
+  # K1 + göreli bütçe: pilot ve kabul testinin K1'i (docs/pilot_sonuclari.md; pilot K1'inde ayrıca tcprtt değiştirilebilir)
   K1_butce:
     extends: K1
     description: K1 + göreli bütçe β + TCP kuralı (pilot/kabul testi yapılandırması)
@@ -94,7 +94,7 @@ levels:
       - target: tcprtt
         expr: "synack + ackdat"
 
-  # Saldırı yapılandırması (denetim = K_generic, AYNEN; karar, 2026-11-29): yalnız temel sütunlar
+  # Saldırı yapılandırması (denetim = K_generic, AYNEN): yalnız temel sütunlar
   # pertürbe edilir; smean, rate, tcprtt K_generic'in eşitlik onarımıyla (devralınır). sload ve sinpkt orijinalinde kalır.
   K_generic_onarimli:
     extends: K_generic
@@ -122,8 +122,8 @@ levels:
       - name: tcp_disi_sabit           # RFC 9293: TCP olmayan akışta el sıkışma süreleri tanımsız
         expr: "proto == 'tcp' or (ackdat == orig(ackdat) and tcprtt == orig(tcprtt))"
         atol: 1.0e-9
-      # Türetilmiş (R) ve yan etki (Y) sütunları: onarımın oran koruyan formülüne EŞİT olmalı (karar,
-      # 2026-11-30; hata düzeltmesi: denetleyici bu sütunları yalnız train sınırıyla sınıyordu). Bağlı temel sütunlar
+      # Türetilmiş (R) ve yan etki (Y) sütunları: onarımın oran koruyan formülüne EŞİT olmalı (hata düzeltmesi:
+      # denetleyici bu sütunları yalnız train sınırıyla sınıyordu). Bağlı temel sütunlar
       # değişmediyse orijinal değer de kabul edilir (temiz veride dur = 0 iken sinpkt > 0 olan 3 satır: formül orada özdeşlik değil).
       - name: sload_oran
         expr: "(sload == orig(sload) and sbytes == orig(sbytes) and dur == orig(dur)) or sload == where(orig(dur) > 0 and orig(sbytes) > 0 and dur > 0, orig(sload) * safe_div(sbytes, dur, 0) / safe_div(orig(sbytes), orig(dur), 1), where(dur > 0, sload_olcek * safe_div(sbytes, dur, 0), orig(sload)))"
@@ -168,7 +168,7 @@ levels:
       - target: tcprtt
         expr: "synack + ackdat"
       # (e) zayıf kurallar ORAN KORUYARAK (satırın gerçek veriden gelen sapması korunur); orijinalde oran tanımsızsa
-      #     train ölçeğiyle formül; yeni satırda da tanımsızsa eski değer (karar 2026-11-07, seçenek a)
+      #     train ölçeğiyle formül; yeni satırda da tanımsızsa eski değer (pilot kararı, seçenek a)
       - target: sload
         expr: >-
           where(orig(dur) > 0 and orig(sbytes) > 0 and dur > 0,
@@ -190,7 +190,7 @@ levels:
                 orig(dinpkt) * safe_div(dur, dpkts - 1, 0) / safe_div(orig(dur), orig(dpkts) - 1, 1),
                 where(dpkts > 1, dinpkt_olcek * safe_div(dur, dpkts - 1, 0), orig(dinpkt)))
 
-  # 2×2 keşifsel ayrıştırma hücresi (karar, 2026-11-30; docs/analiz_plani.md değişiklik kaydı):
+  # 2×2 keşifsel ayrıştırma hücresi (docs/analiz_plani.md, değişiklik kaydı 2026-11-30):
   # TabularBench türü kurallar (K_generic) + K2'nin göreli bütçesi; K2'nin NIDS'e özgü kuralları (paket_alt, sıfır, TCP, yan etki)
   # EKLENMEZ. Onarım: önce bütçe tavanı (K2 (a) adımıyla aynı), sonra K_generic'in eşitlik onarımı.
   K_generic_butce:
@@ -215,7 +215,7 @@ levels:
       - target: tcprtt
         expr: "synack + ackdat"
 
-  # 2×2 keşifsel ayrıştırma hücresi (karar, 2026-11-30): K2'nin AYNEN kopyası, yalnız
+  # 2×2 keşifsel ayrıştırma hücresi: K2'nin AYNEN kopyası, yalnız
   # {beta} yerine {beta_sinirsiz}. Böylece dört hücre tek koşuda, aynı saldırı çıktı kümesiyle puanlanır.
   K2_butcesiz:
     extends: K_generic
@@ -236,8 +236,8 @@ levels:
       - name: tcp_disi_sabit           # RFC 9293: TCP olmayan akışta el sıkışma süreleri tanımsız
         expr: "proto == 'tcp' or (ackdat == orig(ackdat) and tcprtt == orig(tcprtt))"
         atol: 1.0e-9
-      # Türetilmiş (R) ve yan etki (Y) sütunları: onarımın oran koruyan formülüne EŞİT olmalı (karar,
-      # 2026-11-30; hata düzeltmesi: denetleyici bu sütunları yalnız train sınırıyla sınıyordu). Bağlı temel sütunlar
+      # Türetilmiş (R) ve yan etki (Y) sütunları: onarımın oran koruyan formülüne EŞİT olmalı (hata düzeltmesi:
+      # denetleyici bu sütunları yalnız train sınırıyla sınıyordu). Bağlı temel sütunlar
       # değişmediyse orijinal değer de kabul edilir (temiz veride dur = 0 iken sinpkt > 0 olan 3 satır: formül orada özdeşlik değil).
       - name: sload_oran
         expr: "(sload == orig(sload) and sbytes == orig(sbytes) and dur == orig(dur)) or sload == where(orig(dur) > 0 and orig(sbytes) > 0 and dur > 0, orig(sload) * safe_div(sbytes, dur, 0) / safe_div(orig(sbytes), orig(dur), 1), where(dur > 0, sload_olcek * safe_div(sbytes, dur, 0), orig(sload)))"
@@ -282,7 +282,7 @@ levels:
       - target: tcprtt
         expr: "synack + ackdat"
       # (e) zayıf kurallar ORAN KORUYARAK (satırın gerçek veriden gelen sapması korunur); orijinalde oran tanımsızsa
-      #     train ölçeğiyle formül; yeni satırda da tanımsızsa eski değer (karar 2026-11-07, seçenek a)
+      #     train ölçeğiyle formül; yeni satırda da tanımsızsa eski değer (pilot kararı, seçenek a)
       - target: sload
         expr: >-
           where(orig(dur) > 0 and orig(sbytes) > 0 and dur > 0,

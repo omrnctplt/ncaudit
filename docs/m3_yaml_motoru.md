@@ -18,9 +18,9 @@ Testler: 112 (ifade dili, şema, motor, onarım, "yalnızca YAML" güvencesi, ba
 
 | Doğrulama | Sonuç | Dosya |
 |---|---|---|
-| UNSW veri hazırlığı ↔ önceki çalışma | 6/6 sayı birebir (257.673 / 103.575 / 154.098 / 107.868 / 46.230 / %44,37) | `results/m3/m3_unsw_dogrulama.json` |
+| UNSW veri hazırlığı ↔ [pilot çalışma](pilot_sonuclari.md) | 6/6 sayı birebir (257.673 / 103.575 / 154.098 / 107.868 / 46.230 / %44,37) | `results/m3/m3_unsw_dogrulama.json` |
 | UNSW paket boyu sınırları | train min/max 24 / 1504 (tehdit modeli v1.1 doğrulandı) | aynı |
-| UNSW temiz veri | K0/K1 %0 ihlal; K_generic/K2 %0,072 (yalnız `rate`; önceki çalışmadaki %99,93 ile tutarlı) | aynı |
+| UNSW temiz veri | K0/K1 %0 ihlal; K_generic/K2 %0,072 (yalnız `rate`; pilot çalışmadaki %99,93 ile tutarlı) | aynı |
 | CTU ↔ TabularBench ConstraintChecker (denetim sonrası genişletilmiş küme) | 12 bozulma türü × 200 + temizken ihlalli 5 satır = 2.405 örnek; **bileşen bazında** ilişki, sınır, tip, değiştirilemezlik ve toplam geçerlilikte 2.405/2.405 aynı. TabularBench tarafında dağılım (True/False): ilişki 592/1.813, sınır 1.400/1.005, tip 2.005/400, değiştirilemezlik 2.205/200, toplam 287/2.118. 360 ilişkinin 355'i en az bir kez ihlal edildi. | `results/m3/m3_ctu_capraz.json` |
 | — kapsam notu | Toplam geçerlilik birçok türde tasarım gereği 0 olduğundan asıl kanıt bileşen bazındaki uyumdur. TabularBench ilişkileri tek bir toplu sonuç verdiği için paket boyu sınırı (1500/1501) ilişki bazında yalnız ncaudit'te sınandı: 1500 → 0/200 ihlal, 1501 → 200/200 ihlal; pkts=0 & bayt>0 → ihlal yok (SafeDivision varsayılanı 0, TabularBench ile aynı tanım). | (betik çıktısı) |
 | CTU K_generic (belge) ↔ kod biçimi | fark yalnız azaltma türündeki satırlarda (beklenen) | aynı |
@@ -41,7 +41,7 @@ ihtiyacı görülünce eklendi. Bu, proje planındaki M3'ün "kod değişikliği
 | `sum('desen*')`, `foreach` (çok değişkenli), `safe_div` | CTU-13'ün 360 ilişkisi (port × yön aileleri) | M3.1–M3.2 (alan incelemesi raporuna göre önceden tasarlandı) |
 | `features.table` + `@table` belirteci | CTU-13'ün yayımlanmış özellik tablosu (tip/maske/sınır/dyn_min) | M3.2–M3.3 |
 | `split: by_index` | TabularBench'in CTU bölmesi | M3.4 |
-| `orig()`, `round_half_up`, `params` | UNSW K2: göreli bütçe, sıfır kuralı, smean tanımı | M3.1–M3.2 (önceki çalışma'dan önceden biliniyordu) |
+| `orig()`, `round_half_up`, `params` | UNSW K2: göreli bütçe, sıfır kuralı, smean tanımı | M3.1–M3.2 (pilot çalışmadan önceden biliniyordu) |
 | Kategorik eşitlik (`proto == 'tcp'`) | UNSW K2 TCP kuralı | M3.3 |
 | `perturb` / `mutable` ayrımı | UNSW K2 (türetilmişler yalnız onarımla değişir) | M3.3 |
 | `type: auto` | UNSW K_generic (onaylı karar: tamsayı tipi veriden) | M3.3 |

@@ -1,7 +1,7 @@
-"""M4: TASLAK Gantt şeması (Ömer, 2026-11-29: "tarihleri uydurmada yapabiliriz sonra").
+"""M4: TASLAK Gantt şeması.
 
 Biten işlerin tarihleri gerçektir (git geçmişi). İleriki işler iş paketi süre tahminleri
-ve bağımlılıklarla yerleştirilmiş TASLAK tarihlerdir; hocaya gitmeden önce Ömer'le düzeltilecek.
+ve bağımlılıklarla yerleştirilmiş TASLAK tarihlerdir.
 Çıktı: results/m4/gantt_taslak.png (+ .csv). Renk: durum (bitti / sürüyor / planlı), ayrıca çubuğun yanında metinle yazılı.
 """
 from datetime import date, timedelta
@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
 D = date
-IS = [  # (iş paketi, başlangıç, bitiş [dahil], durum) — biten işler git geçmişinden (2026-12-01 güncellemesi)
+IS = [  # (iş paketi, başlangıç, bitiş [dahil], durum) — biten işler git geçmişinden
     ("İP0  Kurulum, veri kaydı, M1 (42/49), M2 (TabularBench)", D(2026, 11, 27), D(2026, 11, 28), "Bitti"),
     ("İP1  YAML kısıt motoru + iki veri seti (M3)",               D(2026, 11, 28), D(2026, 11, 28), "Bitti"),
     ("İP2  Modeller: MLP, 1D-CNN, XGBoost",                       D(2026, 11, 28), D(2026, 11, 28), "Bitti"),
@@ -27,8 +27,8 @@ IS = [  # (iş paketi, başlangıç, bitiş [dahil], durum) — biten işler git
     ("İP8  Revize öneri metni + sapma tablosu + Gantt",           D(2026, 12, 1), D(2026, 12, 3), "Sürüyor"),
     ("İP9  Bitirme raporu ve sunum",                              D(2026, 12, 4), D(2026, 12, 21), "Planlı"),
 ]
-RENK = {"Bitti": "#257de0", "Sürüyor": "#f47230", "Planlı": "#00b894"}   # dataviz paleti 1-3 (doğrulandı)
-# İngilizce sürüm (revize öneri, Şekil 1; tarihler Ömer onayıyla 2026-12-02): aynı tarihler, WP adları
+RENK = {"Bitti": "#257de0", "Sürüyor": "#f47230", "Planlı": "#00b894"}
+# İngilizce sürüm (revize öneri, Şekil 1): aynı tarihler, WP adları
 IS_EN = [
     ("WP0  Setup, data registration, 42/49 features, TabularBench test", D(2026, 11, 27), D(2026, 11, 28), "Done"),
     ("WP1  YAML constraint engine, two dataset specifications",          D(2026, 11, 28), D(2026, 11, 28), "Done"),

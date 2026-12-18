@@ -1,4 +1,5 @@
-"""İP2 / kabul testinin ilk parçası: pilot yapılandırmasında MLP temiz metrikleri önceki çalışma ile aynı mı?
+"""İP2 / kabul testinin ilk parçası: pilot yapılandırmasında MLP temiz metrikleri pilot çalışmanınkiyle
+(docs/pilot_sonuclari.md) aynı mı?
 
 Pilot: UNSW-NB15, birleştir + kopya sil + tabakalı %70/%30 (bölme tohumu 42), one-hot + MinMax (yalnız train),
 MLP 195→128→64→2, Adam 0,001, 20 epoch, batch 64; model tohumları 42, 43, 44.
