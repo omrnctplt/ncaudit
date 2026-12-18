@@ -1,6 +1,6 @@
 """İstatistik yardımcıları: eşleştirilmiş tek yönlü Wilcoxon, Holm düzeltmesi, bootstrap güven aralığı, eşleştirilmiş etki büyüklüğü.
 
-Tasarım (önceki çalışma kararlarıyla uyumlu): tekrarlar = bölme tohumları; aynı tohumdaki iki seviye eşleştirilmiş gözlemdir.
+Tasarım: tekrarlar = bölme tohumları; aynı tohumdaki iki seviye eşleştirilmiş gözlemdir.
 Not: n tekrarla tek yönlü kesin Wilcoxon'un ulaşabileceği en küçük p = 1 / 2^n (n = 5 → 0,031; n = 10 → 0,00098).
 """
 from __future__ import annotations

@@ -1,6 +1,6 @@
 """Kısıt motoru: YAML'daki bir seviyeyi gerçek sütunlara bağlar ve örneklerin geçerliliğini denetler.
 
-Tüm denetim ORİJİNAL birimlerde, pandas DataFrame üzerinde yapılır (ölçekleme/one-hot model tarafının işidir).
+Tüm denetim orijinal birimlerde, pandas DataFrame üzerinde yapılır (ölçekleme/one-hot model tarafının işidir).
 
     tanim  = yukle("configs/datasets/unsw_nb15.yaml")
     seviye = seviye_kur(tanim, "K2", sutunlar=list(X.columns), train=X_train)
@@ -30,7 +30,7 @@ __all__ = ["CozulmusSeviye", "DenetimRaporu", "seviye_kur", "ozellik_tipleri", "
 
 # Değişmezlik ve sınır karşılaştırmalarında kayan nokta toleransı (göreli). Saldırı örnekleri float64 ve
 # orig + delta*aralık biçiminde üretilir; yalnız float64 kırıntıları "değişmedi" sayılır.
-GORELI_TOL = 1e-12   # 1e-9 büyük değerlerde (ör. 1,3e9 zaman damgası) +1 değişimi gizliyordu (M3.4 çapraz doğrulama)
+GORELI_TOL = 1e-12   # 1e-9 büyük değerlerde (ör. 1,3e9 zaman damgası) +1 değişimi gizler
 MUTLAK_TOL = 1e-12
 
 
@@ -286,7 +286,7 @@ def seviye_kur(tanim: VeriSetiTanimi, seviye_ad: str, sutunlar: list[str], train
                 alt[sutunlar.index(c)] = float(tablo.at[c, "min"])
                 ust[sutunlar.index(c)] = float(tablo.at[c, "max"])
 
-    # fit sabitleri: YALNIZ train verisinde değerlendirilir (sızıntı yok)
+    # fit sabitleri: yalnız train verisinde değerlendirilir (sızıntı yok)
     sabitler = fit_hesapla(tanim, sutunlar, train) if tanim.fit else {}
 
     # İfadelerde geçen her sütun veride olmalı (ya da bir fit sabiti); sum() desenleri en az bir sütuna uymalı

@@ -1,3 +1,1 @@
-"""Saldırılar: FGSM, PGD (adım başı onarım, çoklu başlangıç), harici saldırı bağlayıcıları.
-
-Henüz boş iskelet; içerik adım adım yazılacak."""
+"""Saldırılar: PGD (adım başı onarım, çoklu başlangıç), FGSM ve aktarım değerlendirmesi."""

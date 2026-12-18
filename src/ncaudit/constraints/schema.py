@@ -3,7 +3,7 @@
 Bir veri seti YAML'ı üç bölümden oluşur (tam örnek: configs/datasets/*.yaml):
 
     schema_version: 1
-    dataset:   {...}          # veri dosyaları, etiket, kategorik sütunlar, bölme (M3.4'te kullanılır)
+    dataset:   {...}          # veri dosyaları, etiket, kategorik sütunlar, bölme (data.py okur)
     params:    {beta: 2}      # şablonlarda {beta} olarak kullanılabilen sabitler
     features:                 # sütun özellikleri; sırayla uygulanır, sonraki kural öncekini ezer
       defaults: {type: real}
@@ -29,12 +29,12 @@ Bir veri seti YAML'ı üç bölümden oluşur (tam örnek: configs/datasets/*.ya
           - target: smean
             expr: "round_half_up(safe_div(sbytes, spkts, 0))"
       K2:
-        extends: K1                       # K1'in TÜM alanlarını alır; burada yazılan alanlar ÜZERİNE YAZAR
+        extends: K1                       # K1'in tüm alanlarını alır; burada yazılan alanlar onların üzerine yazar
         mutable: [dur, spkts, sbytes]     # (listeler birleştirilmez; ekleme için `add_relations` / `add_derived`)
         add_relations: [...]
 
 Bu modül yalnızca okur, denetler ve açar; veriye ya da modele dokunmaz. Sütun adlarına bağlama (desenleri gerçek
-sütunlara çözme, bilinmeyen sütunları yakalama) `bagla()` ile, veri sütun listesi verilerek yapılır.
+sütunlara çözme, bilinmeyen sütunları yakalama) `engine.seviye_kur()` ile, veri sütun listesi verilerek yapılır.
 """
 from __future__ import annotations
 
@@ -99,7 +99,7 @@ class FitTanimi:
 class SeviyeTanimi:
     ad: str
     mutable: list[str]              # desenler (henüz çözülmemiş): değişmesine izin verilen sütunlar
-    perturb: list[str] | None       # saldırının DOĞRUDAN değiştirdiği sütunlar (None = mutable ile aynı);
+    perturb: list[str] | None       # saldırının doğrudan değiştirdiği sütunlar (None = mutable ile aynı);
                                     # geri kalan mutable sütunlar yalnız onarımla (derived) değişir
     increase_only: list[str]
     bounds: str

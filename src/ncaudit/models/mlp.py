@@ -1,4 +1,4 @@
-"""MLP (128 -> 64, ReLU, 2 çıkış). Önceki çalışmanın pilot modeliyle aynı (önceki çalışma; Heydari & Nyarko, 2025 mimarisi):
+"""MLP (128 -> 64, ReLU, 2 çıkış). Mimari Heydari & Nyarko (2025) ile aynı:
 Adam, lr = 0,001, 20 epoch, batch 64, çapraz entropi. Doğrulama kümesi ya da erken durdurma yok: test verisi hiçbir ayara girmez.
 """
 from __future__ import annotations

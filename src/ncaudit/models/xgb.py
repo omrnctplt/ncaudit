@@ -1,4 +1,4 @@
-"""XGBoost — ayar araması yok; resmî varsayılanlar AÇIKÇA yazılır (karar, 2026-11-29).
+"""XGBoost — ayar araması yok; resmî varsayılanlar açıkça yazılır.
 Girdi MLP ile aynı ölçekli + one-hot vektör (MLP'den aktarım saldırısı aynı uzayda üretilir). Sınıf ağırlığı yok (MLP gibi).
 Kaynaklar: Chen & Guestrin (2016), KDD '16, DOI 10.1145/2939672.2939785; https://xgboost.readthedocs.io/en/stable/parameter.html
 Gradyanı olmadığı için doğrudan PGD uygulanmaz; değerlendirme aktarımla (MLP → XGBoost), sonuç alt sınır olarak okunur.

@@ -1,4 +1,4 @@
-"""Temiz sınıflandırma metrikleri (yalnız accuracy değil)."""
+"""Temiz sınıflandırma metrikleri."""
 from __future__ import annotations
 
 import numpy as np
