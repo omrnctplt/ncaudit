@@ -13,7 +13,7 @@
 | Belge | İçerik |
 |---|---|
 | [revised_proposal.md](revised_proposal.md) (+ `.pdf`) | Revize bitirme projesi önerisi (İngilizce), iş planı |
-| [analiz_plani.md](analiz_plani.md) | Deneylerden önce dondurulan analiz planı ve değişiklik kaydı |
+| [analiz_plani.md](analiz_plani.md) | Ön kayıtlı analiz planı ve değişiklik kaydı |
 | [sapma_tablosu.md](sapma_tablosu.md) / [appendix_a_deviations.md](appendix_a_deviations.md) (+ `.pdf`) | Ön kayıtlı plandan sapmalar; **aynı içerik**, Türkçe ve İngilizce (öneri Ek A) |
 | [kabul_testi.md](kabul_testi.md) | Kabul testi: pilotu yeniden üretme tanımı, tolerans ve sonuç |
 | [pilot_sonuclari.md](pilot_sonuclari.md) | Pilot çalışma (UNSW-NB15, FGSM/PGD); ham çıktıları `reference_results/` |
