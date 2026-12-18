@@ -1,9 +1,9 @@
 """Aktarım (transfer) saldırısı: bir vekil modele (ör. MLP) karşı üretilen örneklerin başka bir hedef modele verilmesi.
 
-Onaylı karar (docs/karar_ikinci_veri_seti_ve_xgboost.md, Karar 2): XGBoost'un gradyanı olmadığından değerlendirme MLP'den
-aktarımla yapılır; sonuç gerçek bir saldırganın başarısı için ALT SINIRDIR. Geçerlilik örneğin kendi özelliğidir (hangi modele karşı
+XGBoost'un gradyanı olmadığından değerlendirme MLP'den aktarımla yapılır; sonuç gerçek bir saldırganın başarısı için
+alt sınırdır. Geçerlilik örneğin kendi özelliğidir (hangi modele karşı
 üretildiğinden bağımsız), bu yüzden PGD'nin `gecerli` bayrağı aynen kullanılır.
-Payda: HEDEF modelin temizken yakaladığı saldırı örnekleri.
+Payda: hedef modelin temizken yakaladığı saldırı örnekleri.
 """
 from __future__ import annotations
 

@@ -7,7 +7,7 @@
     "sbytes <= 2 * orig(sbytes)"
 
 Tasarım:
-- Metin Python'un `ast` modülüyle ayrıştırılır, ama `eval` KULLANILMAZ. Yalnızca beyaz listedeki düğümler kabul edilir;
+- Metin Python'un `ast` modülüyle ayrıştırılır, ama `eval` kullanılmaz. Yalnızca beyaz listedeki düğümler kabul edilir;
   geri kalan her şey (öznitelik erişimi, indeksleme, lambda, içe aktarma, bilinmeyen fonksiyon...) `IfadeHatasi` verir.
 - Ağaç bir kez derlenir (`Ifade`), sonra iki arka uçla değerlendirilir: NumPy (denetim) ve PyTorch (gradyanlı saldırı).
 - Değişkenler sütun adlarıdır. Değerlendirme sırasında bir `cozucu(ad) -> dizi` fonksiyonu verilir; `orig(ad)` için
@@ -138,7 +138,7 @@ class Ifade:
 
     # -- değerlendirme -------------------------------------------------------------------------
     # Düz bölmede 0'a bölme NaN/inf üretir (uyarı bastırılır). NaN içeren karşılaştırma False döner, yani kısıt
-    # SAĞLANMAMIŞ sayılır. Sıfıra bölmenin anlamlı bir karşılığı varsa safe_div(a, b, varsayilan) kullanılmalı.
+    # sağlanmamış sayılır. Sıfıra bölmenin anlamlı bir karşılığı varsa safe_div(a, b, varsayilan) kullanılmalı.
     def deger(self, cozucu: Callable[[str], Any], arka_uc=None, orig_cozucu=None,
               sutunlar: Sequence[str] | None = None):
         """Sayısal sonuç (türetilmiş sütun hesabı için)."""
@@ -256,7 +256,7 @@ def _denetle(n: ast.AST, ifade: Ifade, kaynak: str) -> bool:
 
 def _kategorik_karsilastirma(n: ast.Compare):
     """`ad == 'metin'` ya da `'metin' == ad` ise (ad, metin) döner; değilse None.
-    Metin sabitine YALNIZCA bu biçimde izin verilir (kategorik sütun karşılaştırması)."""
+    Metin sabitine yalnızca bu biçimde izin verilir (kategorik sütun karşılaştırması)."""
     sol, sag = n.left, n.comparators[0]
     if isinstance(sol, ast.Name) and isinstance(sag, ast.Constant) and isinstance(sag.value, str):
         return sol.id, sag.value

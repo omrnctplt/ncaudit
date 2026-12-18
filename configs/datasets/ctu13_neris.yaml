@@ -1,7 +1,7 @@
 # CTU-13 (Neris), TabularBench sürümü — veri seti ve kısıt tanımı (ncaudit)
 # Kaynaklar: TabularBench main @ bfb7541, tabularbench/datasets/samples/ctu_13_neris.py (ilişkiler, bölme);
 #            ctu_13_neris_metadata.csv (tip, değiştirilebilirlik, sınırlar, dyn_min);
-#            docs/karar_k_generic.md (Ömer onayı 2026-11-28). Veri: HF serval-uni-lu/tabularbench, ctu_13/.
+#            docs/karar_k_generic.md. Veri: HF serval-uni-lu/tabularbench, ctu_13/.
 # Bu dosyada CTU'ya özgü KOD yoktur: 360 ilişki kısıtı aşağıdaki üç foreach şablonundan açılır.
 schema_version: 1
 
@@ -16,7 +16,7 @@ dataset:
 
 params:
   beta: 2                              # K2 göreli bütçe (ana sonuç; deneyde 1.5 ve 5). β = ∞ için ayrı (bütçesiz) seviye gerekir.
-  beta_sinirsiz: 1000000                # yalnız K2_butcesiz (2×2 keşifsel ayrıştırma, 2026-11-30); β = 10⁶ deneyiyle aynı
+  beta_sinirsiz: 1000000                # yalnız K2_butcesiz (2×2 keşifsel ayrıştırma); β = 10⁶ deneyiyle aynı
 
 fit:
   U_bytes_out_s_1: {max: "bytes_out_max_s_1"}
@@ -135,7 +135,7 @@ features:
     columns: {name: feature, type: type, mutable: mutable, increase_only: dyn_min, min: min, max: max}
 
 levels:
-  # G1 (karar, 2026-11-29): CTU'da K0, K1 ve K_generic aynı sınır kaynağını (benchmark tablosu)
+  # G1: CTU'da K0, K1 ve K_generic aynı sınır kaynağını (benchmark tablosu)
   # kullanır; böylece K0 ⊇ K1 ⊇ K_generic ⊇ K2 iç içe kalır. Tablo yalnız saldırganın izinli aralığını belirler (eğitim/eşiğe girmez).
   K0:
     description: Kısıtsız (yalnız benchmark sınırları)
@@ -181,7 +181,7 @@ levels:
     description: TabularBench kodunun uyguladığı biçim (dyn_min yok) — yalnız referans
     increase_only: []
 
-  # Saldırı yapılandırması (denetim = K_generic, AYNEN; karar, 2026-11-29). Yalnız temel toplamlar
+  # Saldırı yapılandırması (denetim = K_generic, AYNEN). Yalnız temel toplamlar
   # pertürbe edilir; toplam eşitlikleri ve min/max onarımla korunur (TabularBench ConstraintsFixer sol tarafı toplam olan g1/g2'yi
   # düzeltemez). Onarım, K2 onarım sırasının bütçesiz (β = 1e6) kopyasıdır; ek adımlar YALNIZ aramayı daraltır, geçerliliği
   # K_generic denetler (relations K_generic'ten devralınır, K2 kuralları EKLENMEZ). Skor: seviye birleşimi (docs/analiz_plani.md).
@@ -238,7 +238,7 @@ levels:
         target: "tcp_sum_{e}_{port}"
         expr: "bytes_in_sum_{e}_{port} + bytes_out_sum_{e}_{port} - udp_sum_{e}_{port} - icmp_sum_{e}_{port}"
 
-  # K2 (CTU) — G3 (karar, 2026-11-29; kapasite izdüşümü dahil).
+  # K2 (CTU) — G3 (kapasite izdüşümü dahil).
   # Tehdit modeli: saldırgan yalnız MEVCUT bağlantılara dolgu, ek paket ve gecikme ekler (UNSW'deki ct_* sabitliğinin karşılığı).
   # Temel (perturb) 108 toplam; min/max ve protokol toplamları onarımla. K2 = K_generic + kurallar (yan etki sütunu yok → K2 ⊆ K_generic).
   K2:
@@ -330,7 +330,7 @@ levels:
         target: "tcp_sum_{e}_{port}"
         expr: "bytes_in_sum_{e}_{port} + bytes_out_sum_{e}_{port} - udp_sum_{e}_{port} - icmp_sum_{e}_{port}"
 
-  # 2×2 keşifsel ayrıştırma hücresi (karar, 2026-11-30; docs/analiz_plani.md değişiklik kaydı):
+  # 2×2 keşifsel ayrıştırma hücresi (docs/analiz_plani.md, değişiklik kaydı 2026-11-30):
   # K_generic denetimi + K2'nin göreli bütçesi; K2'nin diğer kuralları EKLENMEZ. Onarım K_generic_onarimli ile aynı, yalnız
   # bütçe tavanı sabit (bütçesiz) değer yerine {beta}; saldırı yapılandırması da onarimli ile aynı.
   K_generic_butce:
@@ -391,7 +391,7 @@ levels:
         target: "tcp_sum_{e}_{port}"
         expr: "bytes_in_sum_{e}_{port} + bytes_out_sum_{e}_{port} - udp_sum_{e}_{port} - icmp_sum_{e}_{port}"
 
-  # 2×2 keşifsel ayrıştırma hücresi (karar, 2026-11-30): K2'nin AYNEN kopyası, yalnız
+  # 2×2 keşifsel ayrıştırma hücresi: K2'nin AYNEN kopyası, yalnız
   # {beta} yerine {beta_sinirsiz}. Böylece dört hücre tek koşuda, aynı saldırı çıktı kümesiyle puanlanır.
   K2_butcesiz:
     extends: K_generic

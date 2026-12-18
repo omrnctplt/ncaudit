@@ -1,4 +1,4 @@
-"""Model girdisi: sayısal sütunlar MinMax, kategorik sütunlar one-hot. İkisi de YALNIZ train'e fit edilir (sızıntı yok).
+"""Model girdisi: sayısal sütunlar MinMax, kategorik sütunlar one-hot. İkisi de yalnız train'e fit edilir (sızıntı yok).
 
 Sütun sırası: önce sayısal sütunlar (veri dosyasındaki sırayla), sonra her kategorik sütunun one-hot grupları.
 Ölçekli uzay ↔ orijinal birim dönüşümü saldırı/onarım için buradan yapılır (float64; orig + delta*aralık).

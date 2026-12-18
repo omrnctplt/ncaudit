@@ -2,7 +2,7 @@
 
 PGD motorunun özel durumu olarak gerçeklenir: 1 adım, α = ε, rastgele başlangıç yok. Böylece maske, onarım, geçerlilik
 denetimi ve ölçüler PGD ile birebir aynı yoldan geçer. Tek adımda "adımdan sonra onarım" ile "saldırıdan sonra onarım" aynıdır;
-FGSM onarımın etkisini önceden göremediği için kısıtlı seviyelerde tehdidi olduğundan düşük gösterebilir (pilot bulgusu).
+FGSM onarımın etkisini önceden göremediği için kısıtlı seviyelerde tehdidi olduğundan düşük gösterebilir.
 Aracın amacı FGSM'i PGD ile karşılaştırarak saldırı gücünü sınamaktır; ana ölçü PGD'dir.
 """
 from __future__ import annotations

@@ -26,7 +26,7 @@ __all__ = ["ozetle", "rapor_uret"]
 ETIK = ("Bu araç yalnızca kişinin kendi saldırı tespit modelini savunma amacıyla test etmesi içindir. Çalışma özellik uzayında "
         "yürür; araç gerçek ağ paketi üretmez ve göndermez. Özellik uzayında geçerli bir örnek, gerçek trafikte üretilebilir "
         "olmak zorunda değildir.")
-RENK = {"mlp": "#257de0", "cnn": "#f47230", "xgb": "#00b894"}      # dataviz paleti 1–3 (doğrulandı)
+RENK = {"mlp": "#257de0", "cnn": "#f47230", "xgb": "#00b894"}
 METIN, IKINCIL, IZGARA = "#1f1f1f", "#5c5c5c", "#e6e6e6"
 OLCULER = ["kacis_%", "gecerli_kacis_%", "gecerli_%", "kirpilan_%", "L0", "L2", "Linf"]
 
@@ -50,7 +50,7 @@ def ozetle(kosular: pd.DataFrame) -> pd.DataFrame:
 
 
 def _grafik(oz: pd.DataFrame, seviye_sirasi: list[str], dosya: Path, baslik: str) -> None:
-    """Birincil ölçü (analiz planı): BİRLEŞİK geçerli kaçış. Daire = beyaz kutu (birlesik), elmas = aktarım (birlesik_aktarim_*).
+    """Birincil ölçü (analiz planı): birleşik geçerli kaçış. Daire = beyaz kutu (birlesik), elmas = aktarım (birlesik_aktarim_*).
     Birleşik satır yoksa (eski deneyler) tek saldırı satırları gösterilir. Saldırı yapılandırması olan seviyeler (*_onarimli) çizilmez."""
     birlesik = oz[oz.saldiri.str.startswith("birlesik")]
     veri = birlesik if len(birlesik) else oz
@@ -69,7 +69,7 @@ def _grafik(oz: pd.DataFrame, seviye_sirasi: list[str], dosya: Path, baslik: str
         aktarim = "aktarim" in sal
         etiket = m.upper() + (" (MLP'den aktarım)" if aktarim else (" (beyaz kutu)" if m != "xgb" else ""))
         ax.scatter(xi, y, s=40, color=RENK[m], marker="D" if aktarim else "o", label=etiket,
-                   edgecolor="white", linewidth=1.5, zorder=3)
+                   edgecolor="none", zorder=3)
         ok = np.isfinite(lo) & np.isfinite(hi)
         ax.vlines(xi[ok], lo[ok], hi[ok], color=RENK[m], linewidth=2, zorder=2)
     ax.set_xticks(x)
@@ -90,7 +90,8 @@ def _grafik(oz: pd.DataFrame, seviye_sirasi: list[str], dosya: Path, baslik: str
 
 
 def _tablo_html(df: pd.DataFrame) -> str:
-    return df.to_html(index=False, float_format=lambda v: f"{v:.3f}", border=0, classes="t", escape=True)
+    tablo = df.to_html(index=False, float_format=lambda v: f"{v:.3f}", na_rep="—", border=0, classes="t", escape=True)
+    return f"<div class='tablo'>{tablo}</div>"
 
 
 def rapor_uret(klasor: Path, seviye_sirasi: list[str] | None = None) -> Path:
@@ -129,7 +130,7 @@ def rapor_uret(klasor: Path, seviye_sirasi: list[str] | None = None) -> Path:
     govde += ["<h2>Deney yapılandırması</h2>", f"<pre>{html.escape(cfg)}</pre>",
               "<p class='not'>Ayrıntılı koşular: kosular.csv · özet: ozet.csv · temiz: temiz_ozet.csv</p>"]
     stil = ("body{font-family:system-ui,sans-serif;max-width:1100px;margin:2rem auto;color:#1f1f1f;line-height:1.45}"
-            "table.t{border-collapse:collapse;font-size:12px;margin:.5rem 0 1.5rem}"
+            ".tablo{overflow-x:auto;margin:.5rem 0 1.5rem}table.t{border-collapse:collapse;font-size:12px}"
             "table.t th,table.t td{padding:4px 8px;border-bottom:1px solid #e6e6e6;text-align:right}"
             "table.t th{background:#f6f6f6}.etik{background:#fff6e5;padding:.6rem 1rem;border-left:4px solid #f2a600}"
             "img{max-width:100%}pre{background:#f6f6f6;padding:1rem;overflow:auto}.not{color:#5c5c5c}")

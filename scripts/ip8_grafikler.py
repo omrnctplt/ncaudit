@@ -82,7 +82,8 @@ def sekil1() -> None:
             if j == 0:
                 ax.set_ylabel(_t("Geçerli kaçış oranı (%)"))
     fig.text(0.01, -0.02, _t("Noktalar: 10 bölme tohumu (aynı tohum çizgiyle bağlı). Kalın çubuk ve seviye adının altındaki sayı: medyan. ") +
-             _t("Ölçü: tüm saldırı çıktılarının birleşimi, seviyenin denetleyicisiyle."), fontsize=7.5, color=IKINCIL)
+             "\n" + _t("Ölçü: tüm saldırı çıktılarının birleşimi, seviyenin denetleyicisiyle."), fontsize=7.5, color=IKINCIL,
+             va="top")
     fig.tight_layout()
     _kaydet(fig, "sekil1_seviyeler")
 
