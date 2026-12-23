@@ -2,6 +2,7 @@
 #   Derleme : docker build -t ncaudit .
 #   Testler : docker run --rm ncaudit
 #   Kullanım: docker run --rm -v "${PWD}/data:/app/data" -v "${PWD}/results:/app/results" ncaudit ncaudit deney configs/experiments/<deney>.yaml
+#   Örnek   : docker run --rm ncaudit sh -c "ncaudit denetle examples/ornek_veri.yaml && ncaudit deney examples/ornek_deney.yaml --out /tmp/sonuc && ncaudit rapor /tmp/sonuc/ornek_deney"
 # Ham veri imaja girmez (lisans ve boyut); data/ klasörü çalıştırırken bağlanır.
 FROM python:3.12-slim
 

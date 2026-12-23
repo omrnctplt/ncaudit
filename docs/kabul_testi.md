@@ -4,7 +4,7 @@
 > Not: Pilot hedefleri önceden biliniyordu ve tolerans ilk sonuçlar görüldükten sonra yazıldı; gerekçesi tohumlar arası değişkenlik
 > ve örnekleme gürültüsüdür (aşağıda), sonuçlara göre ayarlanmamıştır.
 
-## Yapılandırma (pilot, önceki çalışma)
+## Yapılandırma ([pilot çalışma](pilot_sonuclari.md))
 UNSW-NB15; birleştir + kopya sil + tabakalı %70/%30 (bölme tohumu 42); one-hot + MinMax (yalnız train); MLP 195→128→64→2,
 Adam 0,001, 20 epoch, batch 64; model tohumları 42, 43, 44. PGD: ε = 0,15, 50 adım, α = 2,5ε/50, 5 başlangıç, L∞;
 K1 = YAML `K1_butce` (β = 2 + TCP kuralı; gradyan "duz"), K2 = YAML `K2` (β = 2; gradyan "turevli"), K0 referans.

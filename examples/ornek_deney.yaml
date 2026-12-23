@@ -1,0 +1,17 @@
+# Örnek deney: SENTETİK veride (examples/ornek_veri.yaml) CPU'da yarım dakika kadar süren küçük koşu.
+# Kullanım (depo kökünden):
+#   ncaudit deney examples/ornek_deney.yaml --out results
+#   ncaudit rapor results/ornek_deney
+name: ornek_deney
+dataset: examples/ornek_veri.yaml
+split: {method: stratified, test_size: 0.3, val_size: 0.1428571}
+split_seeds: [1, 2, 3]
+models: [mlp, xgb]
+model_seed: 42
+attack: {eps: 0.15, steps: 50, restarts: 2, max_samples: 500}
+levels:
+  K0:        {mode: duz}
+  K1:        {mode: duz}
+  K_generic: {mode: duz, penalty: 1.0}
+  K2:        {mode: turevli}
+transfer: {source: mlp, targets: [xgb]}

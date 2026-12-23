@@ -3,7 +3,7 @@ import importlib
 
 import pytest
 
-MODULLER = ["torch", "numpy", "pandas", "sklearn", "scipy", "art", "matplotlib", "yaml", "ncaudit"]
+MODULLER = ["torch", "numpy", "pandas", "sklearn", "scipy", "matplotlib", "yaml", "ncaudit"]
 
 
 @pytest.mark.parametrize("ad", MODULLER)

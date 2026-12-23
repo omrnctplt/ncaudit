@@ -49,7 +49,7 @@ def main() -> None:
         q.requires_grad_(False)
     havuz = v.train[v.ozellikler][v.y("train") == 1]
     if arg.guvenli_tohumlar:
-        # iç denetim (2026-11-29): seçim örnekleri deneyin hiçbir tohumunda test (ya da val) kümesine düşmemeli
+        # iç denetim: seçim örnekleri deneyin hiçbir tohumunda test (ya da val) kümesine düşmemeli
         sp = dict(tanim.dataset["split"])
         guvenli = set(v.train.index)                       # modelin kendi train'i (YAML bölmesi)
         for s_ in arg.guvenli_tohumlar:

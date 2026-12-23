@@ -18,8 +18,8 @@ Deney YAML'ı (configs/experiments/*.yaml):
 
 Her koşu `results/<deney>/kosular.csv`'ye bir satır ekler (kaldığı yerden devam eder: aynı anahtar varsa atlanır).
 
-BİRLEŞİK SKOR (karar, 2026-11-29; docs/analiz_plani.md birincil ölçü): her saldırı çıktısı a (her seviyenin
-saldırı yapılandırması) bittiği anda HER seviyenin denetleyicisi L ile sınanır: v[a, L] = kaçtı ∧ yakalanmıştı ∧ L-geçerli ∧ kırpılmadı.
+Birleşik skor (docs/analiz_plani.md birincil ölçü): her saldırı çıktısı a (her seviyenin
+saldırı yapılandırması) bittiği anda her seviyenin denetleyicisi L ile sınanır: v[a, L] = kaçtı ∧ yakalanmıştı ∧ L-geçerli ∧ kırpılmadı.
 Maskeler `maskeler/<tohum>_<parametre>_<saldırı>.npz` dosyasına yazılır (devam ve denetim için). Seviye L'nin birleşik geçerli kaçışı =
 aynı modele karşı üretilmiş tüm çıktıların OR(v[a, L]) ortalaması (payda: yakalananlar) → `saldiri: birlesik` satırları; aktarım
 hedefleri için hedef modelin tahminiyle `saldiri: birlesik_aktarim_<kaynak>`. Skor yalnız iç içe seviyelerde monotondur (ör. K_generic ⊆ K1); UNSW'de K2 ⊄ K_generic
@@ -58,8 +58,8 @@ ANAHTARLAR = {"dataset", "split", "split_seeds", "models", "model_seed", "attack
 
 
 def _ekle(f: Path, df: pd.DataFrame) -> None:
-    """CSV'ye satır ekler; dosya varsa sütunları MEVCUT başlığa göre hizalar (eksik sütun boş, yeni sütun hata).
-    (Hata düzeltmesi 2026-11-29: farklı sütun kümeli satırlar konumsal yazılınca değerler yanlış sütunlara kayıyordu.)"""
+    """CSV'ye satır ekler; dosya varsa sütunları mevcut başlığa göre hizalar (eksik sütun boş, yeni sütun hata).
+    Farklı sütun kümeli satırlar konumsal yazılsaydı değerler yanlış sütunlara kayardı."""
     if f.exists():
         baslik = pd.read_csv(f, nrows=0).columns.tolist()
         yeni = [c for c in df.columns if c not in baslik]
@@ -148,7 +148,7 @@ def _olculer(o, X, yak, s, orig) -> dict:
 def deney_calistir(yol: str | Path, out_kok: Path = Path("results"), ayrintili: bool = True) -> Path:
     cfg = deney_yukle(yol)
     out = out_kok / cfg["name"]
-    (out / "models").mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     f_kosu, f_temiz = out / "kosular.csv", out / "temiz.csv"
     yapilan = set()
     if f_kosu.exists():
@@ -202,8 +202,8 @@ def deney_calistir(yol: str | Path, out_kok: Path = Path("results"), ayrintili: 
             p_str = json.dumps(prm, sort_keys=True)
             p_kod = "_".join(f"{k}{v_}" for k, v_ in sorted(prm.items())) or "taban"
             denetciler = {lv: seviye_kur(tanim, lv, v.ozellikler, train=v.train[v.ozellikler]) for lv in cfg["levels"]}
-            # iç denetim (2026-11-29): bir çıktının başka seviyede geçerli sayılması için, o seviyenin değiştirilebilir
-            # saymadığı model girdileri (ör. K0'ın one-hot değişiklikleri) DEĞİŞMEMİŞ olmalı; ham değer denetimi bunu göremez.
+            # bir çıktının başka seviyede geçerli sayılması için, o seviyenin değiştirilebilir
+            # saymadığı model girdileri (ör. K0'ın one-hot değişiklikleri) değişmemiş olmalı; ham değer denetimi bunu göremez.
             izinli = {lv: _girdi_izinli(s_, on) for lv, s_ in denetciler.items()}
             tr_cfg = cfg.get("transfer") or {}
             for lv, ayar in cfg["levels"].items():
@@ -268,7 +268,6 @@ def _birlesik_yaz(out, f_kosu, cfg, seed, p_str, p_kod, beyaz, tr_cfg, ayrintili
     if f_kosu.exists():
         e = pd.read_csv(f_kosu)
         mevcut = set(zip(e.split_seed, e.model, e.seviye, e.parametreler, e.saldiri))
-    dosyalar = {lv: out / "maskeler" / f"{seed}_{p_kod}_{ad}_{lv}.npz" for ad in beyaz for lv in cfg["levels"]}
     satirlar = []
     for ad in beyaz:
         yollar = [out / "maskeler" / f"{seed}_{p_kod}_{ad}_{lv}.npz" for lv in cfg["levels"]]

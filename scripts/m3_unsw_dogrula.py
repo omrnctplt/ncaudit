@@ -1,8 +1,8 @@
 """M3.4 — UNSW-NB15 YAML'ının doğrulanması (yalnızca YAML + genel motor; UNSW'ye özgü kod yok).
 
-1. Veri hazırlığı önceki çalışma'teki sayıları veriyor mu (birleşik 257.673, kopya 103.575, kalan 154.098, train 107.868 / test 46.230,
+1. Veri hazırlığı pilot çalışmadaki (docs/pilot_sonuclari.md) sayıları veriyor mu (birleşik 257.673, kopya 103.575, kalan 154.098, train 107.868 / test 46.230,
    saldırı %44,37)?
-2. Temiz veride (orig = adv) her seviyenin ihlal oranı: TabularBench varsayımı "temiz veri kısıtları sağlar"; önceki çalışma taban %0,17
+2. Temiz veride (orig = adv) her seviyenin ihlal oranı: TabularBench varsayımı "temiz veri kısıtları sağlar"; pilot çalışmada taban %0,17
    (eski K2 tutarlılık denetimi, train).
 3. Paket boyutu sınırları (train'de sbytes/spkts min/max; tehdit modeli v1.1: 24 ve 1504).
 4. Mutable sütunların çözülen tipleri.
@@ -33,8 +33,8 @@ def main() -> None:
     rapor = {"veri": v.istatistik, "ozellik_sayisi": len(v.ozellikler)}
     hedef = {"birlesik_satir": 257673, "tekrar_silinen": 103575, "kalan_satir": 154098,
              "train_satir": 107868, "test_satir": 46230, "saldiri_%": 44.37}
-    rapor["handoff_karsilastirma"] = {k: {"bulunan": v.istatistik.get(k), "handoff": h,
-                                          "ayni": v.istatistik.get(k) == h} for k, h in hedef.items()}
+    rapor["pilot_karsilastirma"] = {k: {"bulunan": v.istatistik.get(k), "pilot": h,
+                                        "ayni": v.istatistik.get(k) == h} for k, h in hedef.items()}
 
     tr = v.train[v.ozellikler]
     with np.errstate(divide="ignore", invalid="ignore"):

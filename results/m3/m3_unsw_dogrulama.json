@@ -18,35 +18,35 @@
     }
   },
   "ozellik_sayisi": 42,
-  "handoff_karsilastirma": {
+  "pilot_karsilastirma": {
     "birlesik_satir": {
       "bulunan": 257673,
-      "handoff": 257673,
+      "pilot": 257673,
       "ayni": true
     },
     "tekrar_silinen": {
       "bulunan": 103575,
-      "handoff": 103575,
+      "pilot": 103575,
       "ayni": true
     },
     "kalan_satir": {
       "bulunan": 154098,
-      "handoff": 154098,
+      "pilot": 154098,
       "ayni": true
     },
     "train_satir": {
       "bulunan": 107868,
-      "handoff": 107868,
+      "pilot": 107868,
       "ayni": true
     },
     "test_satir": {
       "bulunan": 46230,
-      "handoff": 46230,
+      "pilot": 46230,
       "ayni": true
     },
     "saldiri_%": {
       "bulunan": 44.37,
-      "handoff": 44.37,
+      "pilot": 44.37,
       "ayni": true
     }
   },

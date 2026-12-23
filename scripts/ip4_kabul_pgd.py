@@ -1,4 +1,5 @@
-"""İP4 kabul testi (saldırı kısmı): pilot yapılandırmasında PGD geçerli kaçış oranları önceki çalışma ile uyumlu mu?
+"""İP4 kabul testi (saldırı kısmı): pilot yapılandırmasında PGD geçerli kaçış oranları pilot çalışmayla
+(docs/pilot_sonuclari.md) uyumlu mu?
 
 Pilot: UNSW, bölme tohumu 42; MLP (results/ip2/models/mlp_unsw_seed{s}.pt); test saldırı örnekleri (20.513), payda =
 temizken yakalananlar; PGD ε = 0,15, 50 adım, α = 2,5ε/50, 5 başlangıç; K1 (eski: K1 + β + TCP kuralı) = YAML K1_butce,

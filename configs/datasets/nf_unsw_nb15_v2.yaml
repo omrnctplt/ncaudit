@@ -1,4 +1,4 @@
-# NF-UNSW-NB15-v2 — TAŞINABİLİRLİK SINAMASI (karar, 2026-11-29).
+# NF-UNSW-NB15-v2 — TAŞINABİLİRLİK SINAMASI.
 # Amaç: "yeni veri seti = yalnızca yeni YAML" iddiasını, motorla birlikte geliştirilmemiş bir şemada sınamak.
 # Motor (src/ncaudit/constraints/) M3'te dondurulduktan sonra bu dosya için KOD DEĞİŞTİRİLMEDİ.
 # Sonuçlar yalnız ekte "taşınabilirlik" olarak raporlanır; hipotez testlerine ve ana karşılaştırmaya girmez.

@@ -1,4 +1,4 @@
-"""PGD (Madry vd., 2017), L∞, kısıt seviyesi YAML'dan; onarım HER adımda, çoklu başlangıç.
+"""PGD (Madry vd., 2017), L∞, kısıt seviyesi YAML'dan; onarım her adımda, çoklu başlangıç.
 
 Model girdisi ölçekli uzaydadır (MinMax + one-hot); kurallar orijinal birimdedir. Her adım:
     g   <- ∇ kayıp(model(x), y = saldırı)                     (kayıp artırılır)
@@ -7,8 +7,8 @@ Model girdisi ölçekli uzaydadır (MinMax + one-hot); kurallar orijinal birimde
     ham <- onar(seviye, orig, ham)  (YAML: maske, yalnızca artırma, sınır, tip, derived adımları, son kırpma)
     x   <- ölçekle(ham)
     model "normal" diyorsa VE aday saldırılan seviyenin denetiminden geçiyorsa (kırpılmadan) örnek dondurulur.
-Durdurma ölçütü (2026-11-29 düzeltmesi; analiz planı değişiklik kaydı): ilk sürüm ilk HAM kaçışta duruyordu; geçersiz bir
-kaçış aramayı bitiriyor, geçerli kaçış arandığı halde bulunamıyordu (K_generic sistematik olarak zayıf ölçülüyordu). Yeni ölçüt
+Durdurma ölçütü: bir örnek ancak model "normal" dediğinde ve aday saldırılan seviyede geçerli olduğunda durur; ilk ham
+kaçışta durmak, geçersiz bir kaçışın aramayı bitirmesine ve geçerli kaçışın gözden kaçmasına yol açardı. Ölçüt
 CAA'nın (Simonetto vd., 2024) "geçersiz örnek başarısızdır" tanımıyla uyumludur. Hiç geçerli kaçış bulunamayan örnek için ilk
 (rastgelesiz) başlangıcın son noktası döner (geçersiz bir kaçış olabilir; o zaman kaçtı ama geçersiz sayılır).
 Bir örnek herhangi bir başlangıçta geçerli kaçarsa kaçmış sayılır. Maske = seviyenin `perturb` sütunları (kategorik bir sütun
@@ -24,9 +24,9 @@ Geçerlilik: denetleyici geçerli VE son kırpma gerekmedi (kırpılan türetilm
 kısıt kaybı fikri): kayıp = CE − ceza · Σ_kısıt log(1 + ihlal), ihlal onarılmış örneğin orijinal birimdeki değeriyle (torch, düz geçiş).
 log(1 + ·), bayt/saniye gibi çok farklı ölçekteki ihlalleri karşılaştırılabilir kılar.
 
-Sayısal güvenlik (2026-11-28 gecesi bulunan hata): "turevli" modda çok küçük süreli akışlarda (dur ~ 1e-6) türev ~1/dur² ile
-float32'de taşıyor, gradyanda NaN oluşuyordu; NaN adım `dur`'u NaN yapıyor, model NaN girdiye anlamsız tahmin verip sahte
-"kaçış" sayılıyordu (K2 kaçışı %29'a çıkmıştı). Önlem: (1) NaN gradyan 0 kabul edilir (o adımda o sütun yerinde kalır);
+Sayısal güvenlik: "turevli" modda çok küçük süreli akışlarda (dur ~ 1e-6) türev ~1/dur² ile float32'de taşabilir ve
+gradyanda NaN oluşur; NaN adım `dur`'u NaN yapar, model NaN girdiye anlamsız tahmin verir ve bu sahte bir "kaçış" sayılırdı.
+Önlem: (1) NaN gradyan 0 kabul edilir (o adımda o sütun yerinde kalır);
 (2) adım sonrası sonlu olmayan değer içeren satır önceki noktasında kalır; (3) sonuçta sonlu olmayan satır kaçmış sayılmaz.
 """
 from __future__ import annotations
@@ -154,7 +154,7 @@ def pgd(model, on: OnIsleyici, s: CozulmusSeviye, orig: pd.DataFrame, eps: float
         o = orig.iloc[b0 + i][s.sutunlar]
         sayi = set(say)
         h = pd.DataFrame({c: (np.asarray(H[c], dtype=float)[i] if c in sayi else o[c].to_numpy()) for c in s.sutunlar},
-                         index=o.index)                    # tek seferde kurulur (sütun sütun atama CTU'da yavaştı)
+                         index=o.index)                    # tek seferde kurulur (sütun sütun atama yavaştır)
         return s.denetle(o, h).gecerli & ~np.asarray(kirp)[i]
 
     n = len(orig)
@@ -179,7 +179,7 @@ def pgd(model, on: OnIsleyici, s: CozulmusSeviye, orig: pd.DataFrame, eps: float
             for t in range(adim + 1):
                 p = _tahmin(model, x)
                 yeni = aktif & (p != hedef_sinif)
-                if yeni.any():                       # durdurma: kaçtı ∧ saldırılan seviyede GEÇERLİ (bkz. modül notu)
+                if yeni.any():                       # durdurma: kaçtı ∧ saldırılan seviyede geçerli (bkz. modül notu)
                     i = np.where(yeni)[0]
                     yeni[i] = gecerli_mi(b0, i, H, kirp)
                 if yeni.any():

@@ -24,7 +24,7 @@ from ncaudit.constraints.schema import yukle
 from ncaudit.data import veri_hazirla
 
 TURLER = ["temiz", "artir", "azalt", "kesirli", "degistirilemez", "sinir", "iliski",
-          # denetim sonrası eklenen sınır durumları (iç denetim, 2026-11-28):
+          # denetim sonrası eklenen sınır durumları (iç denetim):
           "paket_1500", "paket_1501", "alt_sinir", "kucuk_kesir", "pkts0_bayt"]
 PORTLAR = [1, 3, 8, 10, 21, 22, 25, 53, 80, 110, 123, 135, 138, 161, 443, 445, 993]
 
